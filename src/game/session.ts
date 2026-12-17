@@ -44,9 +44,17 @@ function testSessionStorage(storage: Storage | undefined): boolean {
   }
 }
 
+function getSessionStorage(): Storage | undefined {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return undefined;
+  }
+}
+
 export function createSessionAdapter(
   storage: Storage | undefined = typeof window !== "undefined"
-    ? window.sessionStorage
+    ? getSessionStorage()
     : undefined,
 ): SessionAdapter {
   const available = testSessionStorage(storage);

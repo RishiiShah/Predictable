@@ -121,6 +121,27 @@ describe("Report titles, session storage, and challenge links", () => {
     expect(adapter.load()).toBeNull();
   });
 
+  it("handles a throwing sessionStorage getter", () => {
+    const original = Object.getOwnPropertyDescriptor(window, "sessionStorage");
+    Object.defineProperty(window, "sessionStorage", {
+      configurable: true,
+      get() {
+        throw new Error("Blocked");
+      },
+    });
+    try {
+      const adapter = createSessionAdapter();
+      expect(adapter.storageAvailable).toBe(false);
+      expect(adapter.load()).toBeNull();
+    } finally {
+      if (original) {
+        Object.defineProperty(window, "sessionStorage", original);
+      } else {
+        Reflect.deleteProperty(window, "sessionStorage");
+      }
+    }
+  });
+
   it("encodes and validates challenge links with only version and seed", () => {
     const fragment = buildChallengeFragment("abc123xy", 1);
     expect(fragment).toBe("#v=1&s=abc123xy");
