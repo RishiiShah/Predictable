@@ -407,25 +407,7 @@ if (bootRoomCode) {
   }
 }
 
-type ThemeId = "ember" | "felt" | "ledger" | "neon" | "night";
-
-/** Picks the visual theme for the current screen (see style.css). */
-function themeFor(): ThemeId {
-  if (mode === "join" || mode === "story") return "night";
-  if (mode === "blitz" || mode === "oddeven") return "neon";
-  if (mode === "rps") return "felt";
-  if (mode === "online") {
-    const stage = online?.state?.stage;
-    if (!stage || stage === "lobby") return "night";
-    return stage === "report" ? "ledger" : "felt";
-  }
-  if (state.phase === "start") return "ember";
-  if (state.phase === "report") return "ledger";
-  return "felt";
-}
-
 function render(): void {
-  document.body.dataset.theme = themeFor();
   if (mode === "join" && joinCode) {
     const code = joinCode;
     renderJoinRoomScreen(
