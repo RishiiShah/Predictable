@@ -62,7 +62,7 @@ export function renderOpponentSvg(reaction: MachineReaction): string {
   const [tx, ty] = ANT_TOP;
   return `
     <div class="opponent opponent--${reaction}" aria-hidden="true">
-      <svg viewBox="-95 -122 190 226" role="presentation">
+      <svg viewBox="-95 -122 190 226" width="190" height="226" role="presentation">
         <rect class="iso-side" width="100" height="80" transform="${SIDE}" />
         <rect class="iso-front" width="100" height="80" transform="${FRONT}" />
         <rect class="iso-top" width="100" height="100" transform="${TOP}" />
