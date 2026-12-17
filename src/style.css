@@ -1286,6 +1286,233 @@ h1 {
   width: 100%;
 }
 
+/* ---------- Modern Arcade Start Hub ---------- */
+.arcade-hero-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  padding: clamp(20px, 4vw, 36px);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--card-bg);
+  box-shadow: 0 8px 0 var(--line);
+}
+
+.bot-monitor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 24px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #e9efff 0%, #f7f3eb 100%);
+  border: 2px solid #cbd8ff;
+}
+
+.bot-monitor .opponent {
+  margin: 0;
+}
+
+.monitor-status {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #8df5a5;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.arcade-section {
+  width: 100%;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-tag {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.story-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--ink);
+}
+
+.story-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.story-card--heist {
+  background: linear-gradient(135deg, #eef3ff 0%, #dce6ff 100%);
+}
+
+.story-card--manor {
+  background: linear-gradient(135deg, #fdf6e4 0%, #f7e6bf 100%);
+}
+
+.story-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.story-card-title {
+  font-size: 1.18rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.story-card-sub {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #363942;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 0;
+}
+
+.mode-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.friend-play {
+  width: 100%;
+  margin-top: 28px;
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card-bg);
+  text-align: left;
+}
+
+.friend-heading {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.friend-copy {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.friend-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.friend-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.friend-field input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  background: #ffffff;
+  min-width: 0;
+  width: 100%;
+}
+
+.friend-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.friend-feedback {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--cobalt-dark);
+  font-weight: 600;
+}
+
+.online-note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .arcade-hero-panel {
+    grid-template-columns: 300px 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .friend-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .story-grid,
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .masthead-right {
   display: flex;
   align-items: center;
@@ -1586,7 +1813,234 @@ h1 {
 }
 
 @media (max-width: 680px) {
-  .masthead-right {
+  /* ---------- Modern Arcade Start Hub ---------- */
+.arcade-hero-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  padding: clamp(20px, 4vw, 36px);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--card-bg);
+  box-shadow: 0 8px 0 var(--line);
+}
+
+.bot-monitor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 24px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #e9efff 0%, #f7f3eb 100%);
+  border: 2px solid #cbd8ff;
+}
+
+.bot-monitor .opponent {
+  margin: 0;
+}
+
+.monitor-status {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #8df5a5;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.arcade-section {
+  width: 100%;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-tag {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.story-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--ink);
+}
+
+.story-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.story-card--heist {
+  background: linear-gradient(135deg, #eef3ff 0%, #dce6ff 100%);
+}
+
+.story-card--manor {
+  background: linear-gradient(135deg, #fdf6e4 0%, #f7e6bf 100%);
+}
+
+.story-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.story-card-title {
+  font-size: 1.18rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.story-card-sub {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #363942;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 0;
+}
+
+.mode-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.friend-play {
+  width: 100%;
+  margin-top: 28px;
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card-bg);
+  text-align: left;
+}
+
+.friend-heading {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.friend-copy {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.friend-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.friend-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.friend-field input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  background: #ffffff;
+  min-width: 0;
+  width: 100%;
+}
+
+.friend-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.friend-feedback {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--cobalt-dark);
+  font-weight: 600;
+}
+
+.online-note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .arcade-hero-panel {
+    grid-template-columns: 300px 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .friend-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .story-grid,
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.masthead-right {
   display: flex;
   align-items: center;
   gap: 8px;

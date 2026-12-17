@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { BLITZ_TOTAL_ROUNDS, createBlitzState, getBlitzScores, submitBlitzTap } from "./blitz";
+import { ODDEVEN_TOTAL_ROUNDS, createOddEvenState, getOddEvenScores, submitOddEvenPick } from "./oddeven";
 import { RPS_TOTAL_ROUNDS, createRpsState, getRpsScores, submitRpsMove } from "./rps";
+import { createStoryState, getStoryScores, submitStoryChoice } from "./stories";
 import { SCORED_COUNT, WARMUP_COUNT, generateDeck } from "./deck";
 import {
   advanceFromReveal,
@@ -244,5 +246,25 @@ describe("Prediction model & game engine", () => {
     const scores = getRpsScores(rps);
     expect(scores.machine + scores.player + scores.ties).toBe(15);
     expect(scores.machine).toBeGreaterThan(10);
+  });
+
+  it("runs 10-chapter story campaigns and 15-round 1-or-2 bluff", () => {
+    let story = createStoryState("heist", "ensemble", "story-seed");
+    for (let i = 0; i < 10; i += 1) {
+      story = submitStoryChoice(story, "left");
+    }
+    expect(story.done).toBe(true);
+    expect(story.history).toHaveLength(10);
+    const storyScores = getStoryScores(story);
+    expect(storyScores.machine + storyScores.player).toBe(10);
+
+    let oe = createOddEvenState("oe-seed");
+    for (let i = 0; i < ODDEVEN_TOTAL_ROUNDS; i += 1) {
+      oe = submitOddEvenPick(oe, 1);
+    }
+    expect(oe.done).toBe(true);
+    expect(oe.rounds).toHaveLength(15);
+    const oeScores = getOddEvenScores(oe);
+    expect(oeScores.machine).toBeGreaterThan(10);
   });
 });

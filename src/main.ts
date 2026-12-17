@@ -19,10 +19,22 @@ import { normalizePlayerName, normalizeRoomCode } from "./game/duel";
 import type { DuelSeat, DuelState } from "./game/duel";
 import { CURRENT_DECK_VERSION, generateRandomSeed } from "./game/prng";
 import {
+  type FingerPick,
+  type OddEvenState,
+  createOddEvenState,
+  submitOddEvenPick,
+} from "./game/oddeven";
+import {
   type RpsState,
   createRpsState,
   submitRpsMove,
 } from "./game/rps";
+import {
+  type StoryId,
+  type StoryState,
+  createStoryState,
+  submitStoryChoice,
+} from "./game/stories";
 import { createSessionAdapter } from "./game/session";
 import { parseChallengeFragment } from "./game/share-link";
 import {
@@ -47,9 +59,11 @@ import {
   type RoomConnectionStatus,
 } from "./net/room-client";
 import { renderBlitzScreen } from "./ui/screens/blitz-screen";
+import { renderOddEvenScreen } from "./ui/screens/oddeven-screen";
 import { renderPlayScreen } from "./ui/screens/play-screen";
 import { renderReportScreen } from "./ui/screens/report-screen";
 import { renderRpsScreen } from "./ui/screens/rps-screen";
+import { renderStoryScreen } from "./ui/screens/story-screen";
 import {
   renderJoinRoomScreen,
   renderOnlineRoomScreen,
@@ -79,7 +93,7 @@ let challengeNotice: string | null = null;
 let isChallengeDeck = false;
 let startRoomNotice: string | null = null;
 
-type AppMode = "solo" | "join" | "online" | "blitz" | "rps";
+type AppMode = "solo" | "join" | "online" | "blitz" | "rps" | "story" | "oddeven";
 
 interface OnlineSession {
   code: string;
@@ -130,6 +144,8 @@ function initState(): SessionSnapshot {
 let state: SessionSnapshot = initState();
 let blitzState: BlitzState | null = null;
 let rpsState: RpsState | null = null;
+let storyState: StoryState | null = null;
+let oddEvenState: OddEvenState | null = null;
 let selectedAlgorithm: PredictorAlgorithm = state.algorithm ?? "ensemble";
 
 function getDailySeed(): string {
@@ -198,6 +214,18 @@ function handleStartBlitz(): void {
 function handleStartRps(): void {
   mode = "rps";
   rpsState = createRpsState();
+  render();
+}
+
+function handleStartStory(storyId: StoryId): void {
+  mode = "story";
+  storyState = createStoryState(storyId, selectedAlgorithm);
+  render();
+}
+
+function handleStartOddEven(): void {
+  mode = "oddeven";
+  oddEvenState = createOddEvenState();
   render();
 }
 
@@ -397,6 +425,57 @@ function render(): void {
     return;
   }
 
+  if (mode === "story" && storyState) {
+    renderStoryScreen(app, storyState, {
+      onChoose: (side) => {
+        if (!storyState) return;
+        const next = submitStoryChoice(storyState, side);
+        const last = next.history[next.history.length - 1];
+        if (next.done) playVictory();
+        else if (last?.hit) playHit();
+        else playMiss();
+        storyState = next;
+        render();
+      },
+      onRestart: () => {
+        if (!storyState) return;
+        storyState = createStoryState(storyState.storyId, selectedAlgorithm);
+        render();
+      },
+      onExit: () => {
+        mode = "solo";
+        storyState = null;
+        render();
+      },
+    });
+    return;
+  }
+
+  if (mode === "oddeven" && oddEvenState) {
+    renderOddEvenScreen(app, oddEvenState, {
+      onPick: (pick) => {
+        if (!oddEvenState) return;
+        const next = submitOddEvenPick(oddEvenState, pick);
+        const last = next.rounds[next.rounds.length - 1];
+        if (next.done) playVictory();
+        else if (last?.hit) playHit();
+        else playMiss();
+        oddEvenState = next;
+        render();
+      },
+      onRestart: () => {
+        oddEvenState = createOddEvenState();
+        render();
+      },
+      onExit: () => {
+        mode = "solo";
+        oddEvenState = null;
+        render();
+      },
+    });
+    return;
+  }
+
   if (mode === "rps" && rpsState) {
     renderRpsScreen(app, rpsState, {
       onThrow: (move) => {
@@ -481,8 +560,10 @@ function render(): void {
   if (state.phase === "start") {
     renderStartScreen(app, {
       onPlay: handleStartPlay,
+      onStartStory: handleStartStory,
       onStartBlitz: handleStartBlitz,
       onStartRps: handleStartRps,
+      onStartOddEven: handleStartOddEven,
       onStartDaily: handleStartDaily,
       selectedAlgorithm,
       onSelectAlgorithm: (algo) => {
@@ -583,6 +664,63 @@ function handleOnlineKeydown(event: KeyboardEvent): boolean {
 
 window.addEventListener("keydown", (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (mode === "story" && storyState && !storyState.done) {
+    const target = event.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT")
+    ) {
+      return;
+    }
+    if (event.key === "ArrowLeft" || event.key === "1") {
+      event.preventDefault();
+      const next = submitStoryChoice(storyState, "left");
+      const last = next.history[next.history.length - 1];
+      if (next.done) playVictory();
+      else if (last?.hit) playHit();
+      else playMiss();
+      storyState = next;
+      render();
+    } else if (event.key === "ArrowRight" || event.key === "2") {
+      event.preventDefault();
+      const next = submitStoryChoice(storyState, "right");
+      const last = next.history[next.history.length - 1];
+      if (next.done) playVictory();
+      else if (last?.hit) playHit();
+      else playMiss();
+      storyState = next;
+      render();
+    }
+    return;
+  }
+
+  if (mode === "oddeven" && oddEvenState && !oddEvenState.done) {
+    const target = event.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT")
+    ) {
+      return;
+    }
+    const pick: FingerPick | null =
+      event.key === "1" ? 1 : event.key === "2" ? 2 : null;
+    if (pick) {
+      event.preventDefault();
+      const next = submitOddEvenPick(oddEvenState, pick);
+      const last = next.rounds[next.rounds.length - 1];
+      if (next.done) playVictory();
+      else if (last?.hit) playHit();
+      else playMiss();
+      oddEvenState = next;
+      render();
+    }
+    return;
+  }
+
   if (mode === "rps" && rpsState && !rpsState.done) {
     const target = event.target as HTMLElement | null;
     if (

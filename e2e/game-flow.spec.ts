@@ -83,3 +83,21 @@ test("plays a 15-round Rock Paper Scissors AI match", async ({ page }) => {
   await expect(page.getByText("Match complete. Want another round?")).toBeVisible();
   await expect(page.getByText("EXACT READS")).toBeVisible();
 });
+
+test("plays Space Heist story campaign and 1-or-2 Bluff", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-story="heist"]').click();
+
+  for (let i = 0; i < 10; i += 1) {
+    await page.locator(".story-btn").first().click();
+  }
+  await expect(page.getByText("Epilogue")).toBeVisible();
+
+  await page.locator('[data-action="exit-story"]').first().click();
+  await page.locator('[data-mode="oddeven"]').click();
+
+  for (let i = 0; i < 15; i += 1) {
+    await page.locator(".oe-btn").first().click();
+  }
+  await expect(page.getByText("Bluff duel complete. Rematch?")).toBeVisible();
+});
