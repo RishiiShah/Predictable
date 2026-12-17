@@ -259,6 +259,67 @@ button:disabled {
   box-shadow: 0 6px 0 var(--ink);
 }
 
+.iso-top {
+  fill: var(--text);
+  stroke: var(--ink);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-front {
+  fill: var(--yellow);
+  stroke: var(--ink);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-side {
+  fill: var(--pink);
+  stroke: var(--ink);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-screen {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-eye {
+  fill: var(--green);
+}
+
+.iso-mouth {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-mouth-open {
+  fill: var(--green);
+}
+
+.iso-sweat {
+  fill: var(--text);
+}
+
+.iso-stalk {
+  stroke: var(--ink);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-light {
+  fill: var(--green);
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
 .opponent {
   width: 100%;
   max-width: min(280px, 40dvh);
@@ -269,55 +330,6 @@ button:disabled {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.robot-head {
-  fill: var(--text);
-  stroke: var(--ink);
-  stroke-width: 4;
-}
-
-.robot-ear {
-  fill: var(--yellow);
-  stroke: var(--ink);
-  stroke-width: 3;
-}
-
-.robot-eye {
-  fill: var(--ink);
-}
-
-.robot-pupil {
-  fill: var(--pink);
-}
-
-.robot-brow,
-.robot-mouth {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
-.robot-mouth-open {
-  fill: var(--ink);
-}
-
-.robot-sweat {
-  fill: var(--green);
-}
-
-.robot-bolt {
-  fill: var(--pink);
-}
-
-.antenna {
-  stroke: var(--ink);
-  stroke-width: 3;
-}
-
-.antenna-light {
-  fill: var(--pink);
 }
 
 .difficulty-box {

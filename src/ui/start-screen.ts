@@ -4,6 +4,7 @@ import type { LifetimeStats } from "../game/stats";
 import type { StoryId } from "../game/stories";
 import type { PredictorAlgorithm } from "../game/types";
 import { ICONS } from "./icons";
+import { renderOpponentSvg } from "./opponent-svg";
 
 export interface StartScreenOptions {
   onPlay?: () => void;
@@ -247,20 +248,7 @@ export function renderStartScreen(
         <div class="${hasEnhancedModes ? "arcade-hero-panel" : "intro-hero-grid"}">
           <div class="intro-bot-col">
             <div class="${hasEnhancedModes ? "bot-monitor" : ""}">
-              <div class="opponent" aria-hidden="true">
-                <svg viewBox="0 0 176 142" width="176" height="142" role="presentation">
-                  <path d="M88 4v16" class="antenna" />
-                  <circle cx="88" cy="8" r="5" class="antenna-light" />
-                  <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
-                  <rect x="2" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
-                  <rect x="161" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
-                  <ellipse cx="60" cy="69" rx="10" ry="13" class="robot-eye" />
-                  <ellipse cx="116" cy="69" rx="10" ry="13" class="robot-eye" />
-                  <path d="M68 101q20 16 40 0" class="robot-mouth" />
-                  <circle cx="31" cy="94" r="4" class="robot-bolt" />
-                  <circle cx="145" cy="94" r="4" class="robot-bolt" />
-                </svg>
-              </div>
+              ${renderOpponentSvg("neutral")}
               ${hasEnhancedModes ? `<span class="monitor-status">READY TO PLAY</span>` : ""}
             </div>
           </div>
