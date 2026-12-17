@@ -5,7 +5,6 @@ import {
 } from "../../game/stories";
 import type { ChoiceSide } from "../../game/types";
 import { ICONS } from "../icons";
-import { renderOpponentSvg } from "../opponent-svg";
 
 export interface StoryScreenHandlers {
   onChoose: (side: ChoiceSide) => void;
@@ -79,7 +78,6 @@ export function renderStoryScreen(
         </div>
 
         <div class="machine-booth">
-          ${renderOpponentSvg(reaction)}
           <span class="algo-chip">${escapeHtml(campaign.badge)}</span>
         </div>
 

@@ -8,7 +8,6 @@ import {
   formatShareSummaryText,
   renderShareCardToCanvas,
 } from "../card";
-import { renderOpponentSvg } from "../opponent-svg";
 
 export interface ReportScreenHandlers {
   onSameQuestions: () => void;
@@ -118,7 +117,6 @@ export function renderReportScreen(
       ${storageNoticeHtml}
       <section class="report-hero">
         <div class="report-hero-top">
-          ${renderOpponentSvg(reaction)}
           <div class="report-score-summary">
             <p class="eyebrow">Final Scorecard · 12 Scored Rounds</p>
             <h1 class="report-headline">${escapeHtml(report.headline)}</h1>

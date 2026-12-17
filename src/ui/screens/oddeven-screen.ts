@@ -4,7 +4,6 @@ import {
   getOddEvenScores,
 } from "../../game/oddeven";
 import { ICONS } from "../icons";
-import { renderOpponentSvg } from "../opponent-svg";
 
 export interface OddEvenScreenHandlers {
   onPick: (pick: FingerPick) => void;
@@ -79,7 +78,6 @@ export function renderOddEvenScreen(
         </div>
 
         <div class="machine-booth">
-          ${renderOpponentSvg(reaction)}
           <span class="algo-chip">Bluff Predictor</span>
         </div>
 

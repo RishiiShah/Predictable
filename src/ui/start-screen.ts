@@ -4,7 +4,6 @@ import type { LifetimeStats } from "../game/stats";
 import type { StoryId } from "../game/stories";
 import type { PredictorAlgorithm } from "../game/types";
 import { ICONS } from "./icons";
-import { renderOpponentSvg } from "./opponent-svg";
 
 export interface StartScreenOptions {
   onPlay?: () => void;
@@ -248,7 +247,6 @@ export function renderStartScreen(
         <div class="${hasEnhancedModes ? "arcade-hero-panel" : "intro-hero-grid"}">
           <div class="intro-bot-col">
             <div class="${hasEnhancedModes ? "bot-monitor" : ""}">
-              ${renderOpponentSvg("neutral")}
               ${hasEnhancedModes ? `<span class="monitor-status">READY TO PLAY</span>` : ""}
             </div>
           </div>

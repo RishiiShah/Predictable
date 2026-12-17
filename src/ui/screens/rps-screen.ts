@@ -1,6 +1,5 @@
 import { type RpsMove, type RpsState, getRpsScores } from "../../game/rps";
 import { ICONS } from "../icons";
-import { renderOpponentSvg } from "../opponent-svg";
 
 export interface RpsScreenHandlers {
   onThrow: (move: RpsMove) => void;
@@ -88,7 +87,6 @@ export function renderRpsScreen(
         </div>
 
         <div class="machine-booth">
-          ${renderOpponentSvg(reaction)}
           <span class="algo-chip">3-Choice Markov AI</span>
         </div>
 

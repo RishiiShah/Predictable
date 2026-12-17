@@ -8,7 +8,6 @@ import {
 import { ALGORITHM_CATALOG } from "../../game/predictor";
 import type { ChoiceSide, SessionSnapshot } from "../../game/types";
 import { ICONS } from "../icons";
-import { renderOpponentSvg } from "../opponent-svg";
 
 export interface PlayScreenHandlers {
   onSelectSide: (side: ChoiceSide) => void;
@@ -216,7 +215,6 @@ export function renderPlayScreen(
     <main class="play-screen play-screen--wide">
       <aside class="play-sidebar">
         <div class="machine-booth">
-          ${renderOpponentSvg(reaction)}
           <span class="algo-chip">${escapeHtml(algoMeta.name)}</span>
         </div>
         ${renderScoreboard(snapshot)}

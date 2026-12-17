@@ -263,79 +263,6 @@ button:disabled {
   box-shadow: 0 6px 0 var(--ink);
 }
 
-.iso-top {
-  fill: var(--text);
-  stroke: var(--ink);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-}
-
-.iso-front {
-  fill: var(--yellow);
-  stroke: var(--ink);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-}
-
-.iso-side {
-  fill: var(--pink);
-  stroke: var(--ink);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-}
-
-.iso-screen {
-  fill: var(--ink);
-  stroke: var(--ink);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-}
-
-.iso-eye {
-  fill: var(--green);
-}
-
-.iso-mouth {
-  fill: none;
-  stroke: var(--green);
-  stroke-width: 4;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.iso-mouth-open {
-  fill: var(--green);
-}
-
-.iso-sweat {
-  fill: var(--text);
-}
-
-.iso-stalk {
-  stroke: var(--ink);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-}
-
-.iso-light {
-  fill: var(--green);
-  stroke: var(--ink);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-
-.opponent {
-  width: 100%;
-  max-width: min(280px, 40dvh);
-  overflow: hidden;
-}
-
-.opponent svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .difficulty-box {
   display: flex;
   flex-direction: column;
@@ -545,11 +472,6 @@ select {
   flex-direction: row;
   padding: 6px;
   box-shadow: none;
-}
-
-.machine-booth .opponent {
-  width: 64px;
-  max-width: 64px;
 }
 
 .arcade-header,
@@ -968,26 +890,6 @@ body {
   }
 }
 
-.opponent svg {
-  animation: bob 3.2s ease-in-out infinite;
-}
-
-@keyframes bob {
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.iso-light {
-  animation: pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-
 .difficulty-pill:nth-child(1) { --tone: #5ee08a; }
 .difficulty-pill:nth-child(2) { --tone: #6fb7ff; }
 .difficulty-pill:nth-child(3) { --tone: #ff8fab; }
@@ -1023,9 +925,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body,
-  .opponent svg,
-  .iso-light {
+  body {
     animation: none;
   }
 }

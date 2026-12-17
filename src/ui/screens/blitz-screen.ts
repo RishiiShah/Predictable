@@ -2,7 +2,6 @@ import { type BlitzState, getBlitzScores } from "../../game/blitz";
 import { ALGORITHM_CATALOG } from "../../game/predictor";
 import type { ChoiceSide, PredictorAlgorithm } from "../../game/types";
 import { ICONS } from "../icons";
-import { renderOpponentSvg } from "../opponent-svg";
 
 export interface BlitzScreenHandlers {
   onTap: (side: ChoiceSide) => void;
@@ -84,7 +83,6 @@ export function renderBlitzScreen(
         </div>
 
         <div class="machine-booth">
-          ${renderOpponentSvg(reaction)}
           <div class="algo-picker">
             <label for="blitz-algo-select">Difficulty</label>
             <select id="blitz-algo-select">${algoOptions}</select>

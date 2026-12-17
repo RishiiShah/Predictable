@@ -18,6 +18,5 @@ describe("renderStartScreen", () => {
   it("offers a single primary action and hides decorative art from assistive technology", () => {
     expect(root.querySelectorAll("button")).toHaveLength(1);
     expect(root.querySelector("button")?.textContent).toBe("Play");
-    expect(root.querySelector(".opponent")?.getAttribute("aria-hidden")).toBe("true");
   });
 });
