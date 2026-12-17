@@ -1,6 +1,12 @@
+import { normalizeRoomCode } from "../game/duel";
+
 export interface StartScreenOptions {
   onPlay?: () => void;
+  onCreateRoom?: (name: string) => Promise<void>;
+  onJoinRoom?: (code: string, name: string) => Promise<void>;
+  savedName?: string;
   challengeNotice?: string | null;
+  roomNotice?: string | null;
   storageNotice?: string | null;
   isChallengeDeck?: boolean;
 }
@@ -23,9 +29,54 @@ export function renderStartScreen(
       ? `<p class="notice-banner notice-banner--info" role="status">Friend's deck loaded — same questions, fresh machine.</p>`
       : "";
 
+  const roomBanner = options.roomNotice
+    ? `<p class="notice-banner notice-banner--warning" role="status">${escapeHtml(options.roomNotice)}</p>`
+    : "";
+
   const storageBanner = options.storageNotice
     ? `<p class="storage-warning" role="status">${escapeHtml(options.storageNotice)}</p>`
     : "";
+
+  const friendSection =
+    options.onCreateRoom || options.onJoinRoom
+      ? `
+        <section class="friend-play" aria-labelledby="friend-heading">
+          <h2 id="friend-heading" class="friend-heading">Play a friend live</h2>
+          <p class="friend-copy">Share a room code. Both players see each round together.</p>
+          <form class="friend-form">
+            <label class="friend-field">
+              <span>Your name</span>
+              <input
+                type="text"
+                name="name"
+                maxlength="20"
+                autocomplete="nickname"
+                placeholder="Player"
+                value="${escapeHtml(options.savedName ?? "")}"
+              />
+            </label>
+            <label class="friend-field">
+              <span>Room code to join</span>
+              <input
+                type="text"
+                name="code"
+                maxlength="7"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="ABC234"
+              />
+            </label>
+            <div class="friend-actions">
+              <button class="secondary-action" type="submit" data-action="join-room">Join room</button>
+              <button class="secondary-action" type="button" data-action="create-room">Create room</button>
+            </div>
+            <p class="friend-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <p class="online-note">Online duels send choices to the room server. Solo play stays on this device.</p>
+        </section>
+      `
+      : "";
 
   root.innerHTML = `
     <main class="start-screen">
@@ -35,6 +86,7 @@ export function renderStartScreen(
       </header>
 
       <section class="intro" aria-labelledby="page-title">
+        ${roomBanner}
         ${challengeBanner}
         <div class="opponent" aria-hidden="true">
           <svg viewBox="0 0 176 142" role="presentation">
@@ -59,6 +111,7 @@ export function renderStartScreen(
         </p>
 
         <button class="play-button" type="button">Play</button>
+        ${friendSection}
         <p class="privacy-note">
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <rect x="4" y="8" width="12" height="9" rx="2" />
@@ -75,5 +128,60 @@ export function renderStartScreen(
   if (options.onPlay) {
     const playButton = root.querySelector<HTMLButtonElement>(".play-button");
     playButton?.addEventListener("click", options.onPlay);
+  }
+
+  const form = root.querySelector<HTMLFormElement>(".friend-form");
+  if (form && (options.onCreateRoom || options.onJoinRoom)) {
+    const feedback = form.querySelector<HTMLElement>(".friend-feedback");
+    const joinButton = form.querySelector<HTMLButtonElement>(
+      '[data-action="join-room"]',
+    );
+    const createButton = form.querySelector<HTMLButtonElement>(
+      '[data-action="create-room"]',
+    );
+    const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
+    const codeInput = form.querySelector<HTMLInputElement>('input[name="code"]');
+
+    const setBusy = (busy: boolean): void => {
+      if (joinButton) joinButton.disabled = busy;
+      if (createButton) createButton.disabled = busy;
+      form.setAttribute("aria-busy", String(busy));
+    };
+
+    const run = async (task: () => Promise<void>): Promise<void> => {
+      if (feedback) feedback.textContent = "";
+      setBusy(true);
+      try {
+        await task();
+      } catch (error) {
+        if (feedback) {
+          feedback.textContent =
+            error instanceof Error
+              ? error.message
+              : "Could not reach the room server. Try again.";
+        }
+        setBusy(false);
+      }
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!options.onJoinRoom) return;
+      const code = normalizeRoomCode(codeInput?.value ?? "");
+      if (!code) {
+        if (feedback) {
+          feedback.textContent =
+            "Enter the 6-character room code from your friend.";
+        }
+        codeInput?.focus();
+        return;
+      }
+      void run(() => options.onJoinRoom!(code, nameInput?.value ?? ""));
+    });
+
+    createButton?.addEventListener("click", () => {
+      if (!options.onCreateRoom) return;
+      void run(() => options.onCreateRoom!(nameInput?.value ?? ""));
+    });
   }
 }
