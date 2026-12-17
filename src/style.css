@@ -1,3 +1,7 @@
+@import "@fontsource/bungee/400.css";
+@import "@fontsource/rubik/500.css";
+@import "@fontsource/rubik/800.css";
+
 /* Simple game UI: flat colour, thick outlines, hard shadows.
  * Sizes use dvh/dvw so screens fill the phone browser viewport. */
 
@@ -10,7 +14,7 @@
   --yellow: #ffd23f;
   --pink: #ff6b8b;
   --green: #5ee08a;
-  --heading: "Arial Black", Impact, sans-serif;
+  --heading: "Bungee", Impact, sans-serif;
 }
 
 *,
@@ -30,7 +34,7 @@ body {
   width: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.4;
 }
@@ -947,5 +951,81 @@ select {
   *::before,
   *::after {
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- v3: colour, motion ---------- */
+
+body {
+  background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 22px, transparent 22px 44px);
+  background-size: 62px 62px;
+  animation: drift 6s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    background-position: 62px 62px;
+  }
+}
+
+.opponent svg {
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.iso-light {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.difficulty-pill:nth-child(1) { --tone: #5ee08a; }
+.difficulty-pill:nth-child(2) { --tone: #6fb7ff; }
+.difficulty-pill:nth-child(3) { --tone: #ff8fab; }
+.difficulty-pill:nth-child(4) { --tone: #ffd23f; }
+.difficulty-pill[aria-pressed="true"] {
+  background: var(--tone);
+}
+
+.story-card--heist {
+  background: #1f7a8c;
+}
+
+.story-card--manor {
+  background: #b5443b;
+}
+
+.mode-card:nth-child(1) { background: #ffd23f; color: var(--ink); }
+.mode-card:nth-child(2) { background: #5ee08a; color: var(--ink); }
+.mode-card:nth-child(3) { background: #ff8fab; color: var(--ink); }
+.mode-card:nth-child(4) { background: #6fb7ff; color: var(--ink); }
+.mode-card .mode-icon { color: var(--ink); }
+.mode-card-sub { color: var(--ink); opacity: 0.8; }
+
+.story-card--heist .story-badge,
+.story-card--manor .story-badge,
+.story-card .story-card-sub {
+  color: var(--text);
+}
+
+.story-card:hover,
+.mode-card:hover {
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .opponent svg,
+  .iso-light {
+    animation: none;
   }
 }
