@@ -273,10 +273,6 @@ export function renderStartScreen(
         ${friendSection}
 
         <p class="privacy-note">
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <rect x="4" y="8" width="12" height="9" rx="2" />
-            <path d="M7 8V5a3 3 0 0 1 6 0v3" />
-          </svg>
           Answers stay on this device
         </p>
         ${storageBanner}
