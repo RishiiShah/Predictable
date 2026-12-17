@@ -235,8 +235,8 @@ button:disabled {
 
 .start-screen h1,
 #page-title {
-  font-size: clamp(30px, 9vw, 92px);
-  overflow-wrap: anywhere;
+  font-size: clamp(30px, 6.5vw, 88px);
+  overflow-wrap: normal;
   color: var(--yellow);
   text-shadow: 4px 4px 0 var(--ink);
 }
