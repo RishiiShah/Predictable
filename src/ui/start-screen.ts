@@ -1,4 +1,32 @@
-export function renderStartScreen(root: HTMLElement): void {
+export interface StartScreenOptions {
+  onPlay?: () => void;
+  challengeNotice?: string | null;
+  storageNotice?: string | null;
+  isChallengeDeck?: boolean;
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function renderStartScreen(
+  root: HTMLElement,
+  options: StartScreenOptions = {},
+): void {
+  const challengeBanner = options.challengeNotice
+    ? `<p class="notice-banner notice-banner--warning" role="status">${escapeHtml(options.challengeNotice)}</p>`
+    : options.isChallengeDeck
+      ? `<p class="notice-banner notice-banner--info" role="status">Friend's deck loaded — same questions, fresh machine.</p>`
+      : "";
+
+  const storageBanner = options.storageNotice
+    ? `<p class="storage-warning" role="status">${escapeHtml(options.storageNotice)}</p>`
+    : "";
+
   root.innerHTML = `
     <main class="start-screen">
       <header class="masthead">
@@ -7,6 +35,7 @@ export function renderStartScreen(root: HTMLElement): void {
       </header>
 
       <section class="intro" aria-labelledby="page-title">
+        ${challengeBanner}
         <div class="opponent" aria-hidden="true">
           <svg viewBox="0 0 176 142" role="presentation">
             <path d="M88 4v16" class="antenna" />
@@ -37,8 +66,14 @@ export function renderStartScreen(root: HTMLElement): void {
           </svg>
           Answers stay on this device
         </p>
+        ${storageBanner}
       </section>
       <footer class="footer">No account. No pressure. Just twelve guesses.</footer>
     </main>
   `;
+
+  if (options.onPlay) {
+    const playButton = root.querySelector<HTMLButtonElement>(".play-button");
+    playButton?.addEventListener("click", options.onPlay);
+  }
 }

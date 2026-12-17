@@ -1,0 +1,338 @@
+[
+  {
+    "id": "risk-p1a",
+    "category": "risk",
+    "pairId": "risk-pair-1",
+    "prompt": "You hold 100 arcade tickets in a bonus round. Keep 40 for sure, or flip a coin for 100 or zero?",
+    "options": [
+      { "id": "risk-p1a-safe", "text": "Keep 40 tickets", "tags": ["guaranteed"] },
+      { "id": "risk-p1a-gamble", "text": "Flip for 100 or 0", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-p1b",
+    "category": "risk",
+    "pairId": "risk-pair-1",
+    "prompt": "A claw machine owes you 100 tickets. Forfeit 60 to lock in 40, or take a 50% shot at keeping all 100 or none?",
+    "options": [
+      { "id": "risk-p1b-safe", "text": "Forfeit 60, keep 40", "tags": ["guaranteed"] },
+      { "id": "risk-p1b-gamble", "text": "Risk all 100 on a flip", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-p2a",
+    "category": "risk",
+    "pairId": "risk-pair-2",
+    "prompt": "A baker offers 12 warm cookies right now, or a 50% wheel spin for 24 cookies and an empty box if it misses.",
+    "options": [
+      { "id": "risk-p2a-safe", "text": "Take 12 cookies", "tags": ["guaranteed"] },
+      { "id": "risk-p2a-gamble", "text": "Spin for 24 or 0", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-p2b",
+    "category": "risk",
+    "pairId": "risk-pair-2",
+    "prompt": "Your bakery voucher is worth 24 cookies. Trade half away to guarantee 12, or spin a 50-50 wheel to keep 24 or lose all?",
+    "options": [
+      { "id": "risk-p2b-safe", "text": "Guarantee 12 cookies", "tags": ["guaranteed"] },
+      { "id": "risk-p2b-gamble", "text": "Spin to keep 24 or 0", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-01",
+    "category": "risk",
+    "prompt": "You find a Mystery Box at a carnival booth. Trade it for a guaranteed plush frog or open the lid?",
+    "options": [
+      { "id": "risk-01-safe", "text": "Take the plush frog", "tags": ["guaranteed"] },
+      { "id": "risk-01-gamble", "text": "Open the Mystery Box", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-02",
+    "category": "risk",
+    "prompt": "Your board game card offers 5 gold coins now or a dice roll: 12 coins on even, zero on odd.",
+    "options": [
+      { "id": "risk-02-safe", "text": "Take 5 coins", "tags": ["guaranteed"] },
+      { "id": "risk-02-gamble", "text": "Roll for 12 or 0", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-03",
+    "category": "risk",
+    "prompt": "A street magician offers a free bus token or a 1-in-3 cup guess for five tokens.",
+    "options": [
+      { "id": "risk-03-safe", "text": "Pocket the one token", "tags": ["guaranteed"] },
+      { "id": "risk-03-gamble", "text": "Guess the cup", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-04",
+    "category": "risk",
+    "prompt": "A rain cloud hangs over your picnic. Move under the pavilion now or bet the forecast is wrong?",
+    "options": [
+      { "id": "risk-04-safe", "text": "Move under the pavilion", "tags": ["guaranteed"] },
+      { "id": "risk-04-gamble", "text": "Stay on the lawn", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-05",
+    "category": "risk",
+    "prompt": "Your space-freighter fuel gauge reads 12%. Dock at the pricey outpost or coast toward the cheaper station?",
+    "options": [
+      { "id": "risk-05-safe", "text": "Dock at the outpost", "tags": ["guaranteed"] },
+      { "id": "risk-05-gamble", "text": "Coast to the station", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-06",
+    "category": "risk",
+    "prompt": "A vending machine drops a plain pretzel, or you can press Double-or-Nothing for two pretzels.",
+    "options": [
+      { "id": "risk-06-safe", "text": "Eat the one pretzel", "tags": ["guaranteed"] },
+      { "id": "risk-06-gamble", "text": "Press Double-or-Nothing", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-07",
+    "category": "risk",
+    "prompt": "You have a solid parking spot three blocks away. Park there or circle once for a spot out front?",
+    "options": [
+      { "id": "risk-07-safe", "text": "Park and walk", "tags": ["guaranteed"] },
+      { "id": "risk-07-gamble", "text": "Circle the block", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "risk-08",
+    "category": "risk",
+    "prompt": "An unlabeled potion restores either 100% stamina or 0%. Drink the reliable herbal tea instead?",
+    "options": [
+      { "id": "risk-08-safe", "text": "Drink herbal tea", "tags": ["guaranteed"] },
+      { "id": "risk-08-gamble", "text": "Drink the potion", "tags": ["gamble"] }
+    ]
+  },
+  {
+    "id": "curiosity-p1a",
+    "category": "curiosity",
+    "pairId": "curiosity-pair-1",
+    "prompt": "A friend hands you a sealed envelope with your trivia team's rank. Open it now or wait for the host?",
+    "options": [
+      { "id": "curiosity-p1a-reveal", "text": "Open it now", "tags": ["reveal"] },
+      { "id": "curiosity-p1a-wait", "text": "Wait for the host", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-p1b",
+    "category": "curiosity",
+    "pairId": "curiosity-pair-1",
+    "prompt": "The trivia host hands out sealed scorecards early. Peek before the mic turns on or leave yours shut until the announcement?",
+    "options": [
+      { "id": "curiosity-p1b-reveal", "text": "Peek before the mic", "tags": ["reveal"] },
+      { "id": "curiosity-p1b-wait", "text": "Leave it shut", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-p2a",
+    "category": "curiosity",
+    "pairId": "curiosity-pair-2",
+    "prompt": "You spot a mystery novel's final page bookmarked on a table. Read the ending now or wait until you finish?",
+    "options": [
+      { "id": "curiosity-p2a-reveal", "text": "Read the last page", "tags": ["reveal"] },
+      { "id": "curiosity-p2a-wait", "text": "Wait until I finish", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-p2b",
+    "category": "curiosity",
+    "pairId": "curiosity-pair-2",
+    "prompt": "Someone left a sticky note with a movie's big twist beside your ticket. Flip it over now or wait for credits?",
+    "options": [
+      { "id": "curiosity-p2b-reveal", "text": "Flip the note now", "tags": ["reveal"] },
+      { "id": "curiosity-p2b-wait", "text": "Wait for credits", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-01",
+    "category": "curiosity",
+    "prompt": "Your neighbor leaves a labeled box marked 'Do Not Shake Until Friday.' Shake it lightly today or leave it alone?",
+    "options": [
+      { "id": "curiosity-01-reveal", "text": "Give it one shake", "tags": ["reveal"] },
+      { "id": "curiosity-01-wait", "text": "Leave it until Friday", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-02",
+    "category": "curiosity",
+    "prompt": "A museum plaque offers the secret behind an optical illusion behind a flip-door. Lift the door now or study it first?",
+    "options": [
+      { "id": "curiosity-02-reveal", "text": "Lift the door now", "tags": ["reveal"] },
+      { "id": "curiosity-02-wait", "text": "Study it first", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-03",
+    "category": "curiosity",
+    "prompt": "A fortune cookie sits beside your teacup before dinner arrives. Crack it open now or save it for dessert?",
+    "options": [
+      { "id": "curiosity-03-reveal", "text": "Crack it open now", "tags": ["reveal"] },
+      { "id": "curiosity-03-wait", "text": "Save it for dessert", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-04",
+    "category": "curiosity",
+    "prompt": "A friend says 'Remind me to tell you the weirdest story later.' Ask for a hint right now or wait?",
+    "options": [
+      { "id": "curiosity-04-reveal", "text": "Ask for a hint now", "tags": ["reveal"] },
+      { "id": "curiosity-04-wait", "text": "Wait until later", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-05",
+    "category": "curiosity",
+    "prompt": "Your favorite podcast drops a two-part finale. Read the episode summary first or press play completely blind?",
+    "options": [
+      { "id": "curiosity-05-reveal", "text": "Read the summary", "tags": ["reveal"] },
+      { "id": "curiosity-05-wait", "text": "Press play blind", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-06",
+    "category": "curiosity",
+    "prompt": "A locked drawer in an escape room has a small keyhole you can peek through. Peek inside or solve the puzzle first?",
+    "options": [
+      { "id": "curiosity-06-reveal", "text": "Peek through keyhole", "tags": ["reveal"] },
+      { "id": "curiosity-06-wait", "text": "Solve puzzle first", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-07",
+    "category": "curiosity",
+    "prompt": "A wrapped birthday gift arrives three days early with your name on it. Open it tonight or wait for the day?",
+    "options": [
+      { "id": "curiosity-07-reveal", "text": "Open it tonight", "tags": ["reveal"] },
+      { "id": "curiosity-07-wait", "text": "Wait for birthday", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "curiosity-08",
+    "category": "curiosity",
+    "prompt": "A riddle book prints every answer upside down at the bottom of the page. Glance at the hint or stare longer?",
+    "options": [
+      { "id": "curiosity-08-reveal", "text": "Glance at the hint", "tags": ["reveal"] },
+      { "id": "curiosity-08-wait", "text": "Keep staring", "tags": ["wait"] }
+    ]
+  },
+  {
+    "id": "social-p1a",
+    "category": "social",
+    "pairId": "social-pair-1",
+    "prompt": "Your group has spent 40 minutes picking dinner. Choose a place yourself or call another vote?",
+    "options": [
+      { "id": "social-p1a-alone", "text": "Choose a place myself", "tags": ["alone"] },
+      { "id": "social-p1a-group", "text": "Call another vote", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-p1b",
+    "category": "social",
+    "pairId": "social-pair-1",
+    "prompt": "Four friends are still debating dinner after 40 minutes. Text a final address right now or start a tiebreaker poll?",
+    "options": [
+      { "id": "social-p1b-alone", "text": "Text an address now", "tags": ["alone"] },
+      { "id": "social-p1b-group", "text": "Start a tiebreaker poll", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-p2a",
+    "category": "social",
+    "pairId": "social-pair-2",
+    "prompt": "Your trivia team is split between two answers with ten seconds left. Lock in your hunch or follow the loudest vote?",
+    "options": [
+      { "id": "social-p2a-alone", "text": "Lock in my hunch", "tags": ["alone"] },
+      { "id": "social-p2a-group", "text": "Follow the team vote", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-p2b",
+    "category": "social",
+    "pairId": "social-pair-2",
+    "prompt": "Ten seconds remain on a trivia tiebreaker and teammates disagree. Submit your own answer or let the majority call it?",
+    "options": [
+      { "id": "social-p2b-alone", "text": "Submit my own answer", "tags": ["alone"] },
+      { "id": "social-p2b-group", "text": "Let majority call it", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-01",
+    "category": "social",
+    "prompt": "You arrive at a potluck with two extra chairs left. Grab a quiet corner seat or join the crowded table?",
+    "options": [
+      { "id": "social-01-alone", "text": "Take the quiet corner", "tags": ["alone"] },
+      { "id": "social-01-group", "text": "Join the crowded table", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-02",
+    "category": "social",
+    "prompt": "A new co-op board game arrives with a dense rulebook. Read it solo tonight or learn together at the table?",
+    "options": [
+      { "id": "social-02-alone", "text": "Read it solo tonight", "tags": ["alone"] },
+      { "id": "social-02-group", "text": "Learn together later", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-03",
+    "category": "social",
+    "prompt": "Your hiking group reaches a fork with two scenic trails. Scout ahead alone for five minutes or wait and decide together?",
+    "options": [
+      { "id": "social-03-alone", "text": "Scout ahead alone", "tags": ["alone"] },
+      { "id": "social-03-group", "text": "Decide together", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-04",
+    "category": "social",
+    "prompt": "You baked a test batch of ginger snaps. Rate them yourself first or bring the whole tin for group feedback?",
+    "options": [
+      { "id": "social-04-alone", "text": "Judge them myself", "tags": ["alone"] },
+      { "id": "social-04-group", "text": "Ask the whole group", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-05",
+    "category": "social",
+    "prompt": "A museum audio tour offers solo headphones or a shared speaker guide with friends. Pick solo headphones or the shared guide?",
+    "options": [
+      { "id": "social-05-alone", "text": "Pick solo headphones", "tags": ["alone"] },
+      { "id": "social-05-group", "text": "Use shared guide", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-06",
+    "category": "social",
+    "prompt": "The office puzzle table needs a corner piece. Work on your own edge section or ask someone to sort colors together?",
+    "options": [
+      { "id": "social-06-alone", "text": "Work my own section", "tags": ["alone"] },
+      { "id": "social-06-group", "text": "Sort colors together", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-07",
+    "category": "social",
+    "prompt": "It's karaoke night and your song queue is open. Sign up for a solo ballad or draft friends for a chorus?",
+    "options": [
+      { "id": "social-07-alone", "text": "Sing a solo ballad", "tags": ["alone"] },
+      { "id": "social-07-group", "text": "Draft friends on stage", "tags": ["group"] }
+    ]
+  },
+  {
+    "id": "social-08",
+    "category": "social",
+    "prompt": "You're planning a weekend road trip playlist. Curate the whole list yourself or open a shared queue for everyone?",
+    "options": [
+      { "id": "social-08-alone", "text": "Curate it myself", "tags": ["alone"] },
+      { "id": "social-08-group", "text": "Open a shared queue", "tags": ["group"] }
+    ]
+  }
+]
