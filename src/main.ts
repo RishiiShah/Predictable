@@ -1,5 +1,10 @@
 import "./style.css";
 import {
+  type BlitzState,
+  createBlitzState,
+  submitBlitzTap,
+} from "./game/blitz";
+import {
   advanceFromReveal,
   beginPlayFromStart,
   createInitialSnapshot,
@@ -13,7 +18,12 @@ import type { DuelSeat, DuelState } from "./game/duel";
 import { CURRENT_DECK_VERSION, generateRandomSeed } from "./game/prng";
 import { createSessionAdapter } from "./game/session";
 import { parseChallengeFragment } from "./game/share-link";
-import type { ChoiceSide, FoolingAnswer, SessionSnapshot } from "./game/types";
+import type {
+  ChoiceSide,
+  FoolingAnswer,
+  PredictorAlgorithm,
+  SessionSnapshot,
+} from "./game/types";
 import {
   connectRoom,
   createRoomRequest,
@@ -24,6 +34,7 @@ import {
   type RoomConnection,
   type RoomConnectionStatus,
 } from "./net/room-client";
+import { renderBlitzScreen } from "./ui/screens/blitz-screen";
 import { renderPlayScreen } from "./ui/screens/play-screen";
 import { renderReportScreen } from "./ui/screens/report-screen";
 import {
@@ -47,7 +58,7 @@ let challengeNotice: string | null = null;
 let isChallengeDeck = false;
 let startRoomNotice: string | null = null;
 
-type AppMode = "solo" | "join" | "online";
+type AppMode = "solo" | "join" | "online" | "blitz";
 
 interface OnlineSession {
   code: string;
@@ -96,6 +107,16 @@ function initState(): SessionSnapshot {
 }
 
 let state: SessionSnapshot = initState();
+let blitzState: BlitzState | null = null;
+let selectedAlgorithm: PredictorAlgorithm = state.algorithm ?? "ensemble";
+
+function getDailySeed(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `daily-${y}-${m}-${d}`;
+}
 
 const initialRoomParam = new URLSearchParams(window.location.search).get("room");
 let bootRoomCode: string | null = null;
@@ -143,7 +164,30 @@ function handleStartPlay(): void {
   }
   challengeNotice = null;
   startRoomNotice = null;
-  commit(beginPlayFromStart(state));
+  commit(beginPlayFromStart({ ...state, algorithm: selectedAlgorithm }));
+}
+
+function handleStartBlitz(): void {
+  mode = "blitz";
+  blitzState = createBlitzState(selectedAlgorithm);
+  render();
+}
+
+function handleStartDaily(): void {
+  session.clear();
+  mode = "solo";
+  blitzState = null;
+  challengeNotice = null;
+  startRoomNotice = null;
+  isChallengeDeck = false;
+  commit(
+    createInitialSnapshot(
+      getDailySeed(),
+      CURRENT_DECK_VERSION,
+      true,
+      selectedAlgorithm,
+    ),
+  );
 }
 
 function handleSelectSide(side: ChoiceSide): void {
@@ -312,6 +356,31 @@ function render(): void {
     return;
   }
 
+  if (mode === "blitz" && blitzState) {
+    renderBlitzScreen(app, blitzState, {
+      onTap: (side) => {
+        if (!blitzState) return;
+        blitzState = submitBlitzTap(blitzState, side);
+        render();
+      },
+      onChangeAlgorithm: (algo) => {
+        selectedAlgorithm = algo;
+        blitzState = createBlitzState(algo);
+        render();
+      },
+      onRestart: () => {
+        blitzState = createBlitzState(selectedAlgorithm);
+        render();
+      },
+      onExit: () => {
+        mode = "solo";
+        blitzState = null;
+        render();
+      },
+    });
+    return;
+  }
+
   if (mode === "online" && online) {
     const current = online;
     renderOnlineRoomScreen(
@@ -340,6 +409,13 @@ function render(): void {
   if (state.phase === "start") {
     renderStartScreen(app, {
       onPlay: handleStartPlay,
+      onStartBlitz: handleStartBlitz,
+      onStartDaily: handleStartDaily,
+      selectedAlgorithm,
+      onSelectAlgorithm: (algo) => {
+        selectedAlgorithm = algo;
+        render();
+      },
       onCreateRoom: handleCreateRoom,
       onJoinRoom: (code, name) => {
         handleJoinRoom(code, name);
@@ -424,6 +500,27 @@ function handleOnlineKeydown(event: KeyboardEvent): boolean {
 
 window.addEventListener("keydown", (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (mode === "blitz" && blitzState && !blitzState.done) {
+    const target = event.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT")
+    ) {
+      return;
+    }
+    if (event.key === "ArrowLeft" || event.key === "1") {
+      event.preventDefault();
+      blitzState = submitBlitzTap(blitzState, "left");
+      render();
+    } else if (event.key === "ArrowRight" || event.key === "2") {
+      event.preventDefault();
+      blitzState = submitBlitzTap(blitzState, "right");
+      render();
+    }
+    return;
+  }
   if (mode !== "solo") {
     handleOnlineKeydown(event);
     return;

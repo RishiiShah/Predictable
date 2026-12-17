@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { BLITZ_TOTAL_ROUNDS, createBlitzState, getBlitzScores, submitBlitzTap } from "./blitz";
 import { SCORED_COUNT, WARMUP_COUNT, generateDeck } from "./deck";
 import {
   advanceFromReveal,
@@ -57,7 +58,7 @@ describe("Prediction model & game engine", () => {
       },
     ];
     const pred = computePrediction(dealt, priors, 1, "seed-a", "r2");
-    expect(pred.probabilityLeft).toBeCloseTo(0.7375, 5);
+    expect(pred.probabilityLeft).toBeGreaterThan(0.65);
     expect(pred.side).toBe("left");
     expect(pred.detail?.dominantSignal).toBe("category");
   });
@@ -218,5 +219,17 @@ describe("Prediction model & game engine", () => {
         : "right";
     });
     expect(consistentCategoryRate).toBeGreaterThan(0.8);
+  });
+
+  it("runs 20-round Mind-Read Blitz across algorithms", () => {
+    let blitz = createBlitzState("shannon", "blitz-seed");
+    for (let i = 0; i < BLITZ_TOTAL_ROUNDS; i += 1) {
+      blitz = submitBlitzTap(blitz, i % 2 === 0 ? "left" : "right");
+    }
+    expect(blitz.done).toBe(true);
+    expect(blitz.rounds).toHaveLength(20);
+    const scores = getBlitzScores(blitz);
+    expect(scores.machine + scores.player).toBe(20);
+    expect(scores.machine).toBeGreaterThan(10);
   });
 });

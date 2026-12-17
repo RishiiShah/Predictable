@@ -6,6 +6,8 @@ export type GamePhase = "start" | "warmup" | "faceoff" | "reveal" | "report";
 
 export type MachineReaction = "neutral" | "smug" | "nervous" | "stunned";
 
+export type PredictorAlgorithm = "ensemble" | "shannon" | "psych" | "streak";
+
 export interface AnswerOption {
   id: string;
   text: string;
@@ -48,12 +50,21 @@ export interface PredictionDetail {
   sideSwitches: number;
   adjacentTransitions: number;
   switchingEstimate: number;
+  outcomeReactionEstimate?: number;
   weightedContributions: {
     category: number;
     side: number;
     switching: number;
+    outcomeReaction?: number;
   };
-  dominantSignal: "category" | "side" | "switching" | "tossup";
+  dominantSignal:
+    | "category"
+    | "side"
+    | "switching"
+    | "pattern"
+    | "outcome"
+    | "psychology"
+    | "tossup";
   explanation: string;
 }
 
@@ -136,6 +147,7 @@ export interface SessionSnapshot {
   snapshotVersion: number;
   deckVersion: number;
   seed: string;
+  algorithm?: PredictorAlgorithm;
   phase: GamePhase;
   currentIndex: number;
   warmupChoices: RecordedChoice[];

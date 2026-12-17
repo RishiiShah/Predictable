@@ -1,9 +1,11 @@
 import { SCORED_COUNT, WARMUP_COUNT, generateDeck } from "../../game/deck";
 import {
+  getCurrentStreak,
   getMachineReaction,
   getRevealReactionLine,
   getScores,
 } from "../../game/engine";
+import { ALGORITHM_CATALOG } from "../../game/predictor";
 import type { ChoiceSide, SessionSnapshot } from "../../game/types";
 import { renderOpponentSvg } from "../opponent-svg";
 
@@ -205,17 +207,23 @@ export function renderPlayScreen(
       : "";
   };
 
+  const algoMeta =
+    ALGORITHM_CATALOG.find((a) => a.id === (snapshot.algorithm ?? "ensemble")) ??
+    ALGORITHM_CATALOG[0]!;
+
   root.innerHTML = `
-    <main class="play-screen">
-      ${renderScoreboard(snapshot)}
-      ${storageNoticeHtml}
+    <main class="play-screen play-screen--wide">
+      <aside class="play-sidebar">
+        <div class="machine-booth">
+          ${renderOpponentSvg(reaction)}
+          <span class="algo-chip">${escapeHtml(algoMeta.name)}</span>
+        </div>
+        ${renderScoreboard(snapshot)}
+        ${storageNoticeHtml}
+      </aside>
       <div class="sr-only" aria-live="polite" aria-atomic="true">${escapeHtml(liveAnnouncement)}</div>
 
-      <section class="arena" aria-label="Current decision">
-        <div class="machine-stage">
-          ${renderOpponentSvg(reaction)}
-        </div>
-
+      <section class="arena arena--stage" aria-label="Current decision">
         ${envelopeHtml}
 
         <article class="prompt-card">

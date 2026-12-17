@@ -59,3 +59,15 @@ test("resumes progress on reload and handles invalid challenge links", async ({
   await page.reload();
   await expect(page.getByText("WARM-UP 2/6")).toBeVisible();
 });
+
+test("plays a 20-round Mind-Read Blitz run", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-mode="blitz"]').click();
+
+  for (let i = 0; i < 20; i += 1) {
+    await page.locator(".blitz-btn").first().click();
+  }
+
+  await expect(page.getByText("Run complete — want a rematch?")).toBeVisible();
+  await expect(page.getByText("20/20")).toBeVisible();
+});

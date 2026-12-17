@@ -1,7 +1,13 @@
 import { normalizeRoomCode } from "../game/duel";
+import { ALGORITHM_CATALOG } from "../game/predictor";
+import type { PredictorAlgorithm } from "../game/types";
 
 export interface StartScreenOptions {
   onPlay?: () => void;
+  onStartBlitz?: () => void;
+  onStartDaily?: () => void;
+  selectedAlgorithm?: PredictorAlgorithm;
+  onSelectAlgorithm?: (algo: PredictorAlgorithm) => void;
   onCreateRoom?: (name: string) => Promise<void>;
   onJoinRoom?: (code: string, name: string) => Promise<void>;
   savedName?: string;
@@ -23,6 +29,13 @@ export function renderStartScreen(
   root: HTMLElement,
   options: StartScreenOptions = {},
 ): void {
+  const hasEnhancedModes = Boolean(
+    options.onStartBlitz ||
+      options.onStartDaily ||
+      options.onCreateRoom ||
+      options.onJoinRoom,
+  );
+
   const challengeBanner = options.challengeNotice
     ? `<p class="notice-banner notice-banner--warning" role="status">${escapeHtml(options.challengeNotice)}</p>`
     : options.isChallengeDeck
@@ -37,11 +50,46 @@ export function renderStartScreen(
     ? `<p class="storage-warning" role="status">${escapeHtml(options.storageNotice)}</p>`
     : "";
 
+  const selectedAlgo = options.selectedAlgorithm ?? "ensemble";
+  const algoSelectorHtml = options.onSelectAlgorithm
+    ? `<div class="start-algo-bar">
+         <label for="start-algo-select">Machine brain:</label>
+         <select id="start-algo-select">
+           ${ALGORITHM_CATALOG.map(
+             (a) =>
+               `<option value="${a.id}" ${a.id === selectedAlgo ? "selected" : ""}>${escapeHtml(a.name)} — ${escapeHtml(a.tagline)}</option>`,
+           ).join("")}
+         </select>
+       </div>`
+    : "";
+
+  const extraModesHtml =
+    options.onStartBlitz || options.onStartDaily
+      ? `<div class="mode-grid" role="group" aria-label="Solo &amp; daily modes">
+           ${
+             options.onStartBlitz
+               ? `<button class="mode-card" type="button" data-mode="blitz">
+                    <span class="mode-card-title">Mind-Read Blitz</span>
+                    <span class="mode-card-sub">20 rapid Left/Right taps</span>
+                  </button>`
+               : ""
+           }
+           ${
+             options.onStartDaily
+               ? `<button class="mode-card" type="button" data-mode="daily">
+                    <span class="mode-card-title">Today's Daily Deck</span>
+                    <span class="mode-card-sub">Same 18 prompts for everyone</span>
+                  </button>`
+               : ""
+           }
+         </div>`
+      : "";
+
   const friendSection =
     options.onCreateRoom || options.onJoinRoom
       ? `
         <section class="friend-play" aria-labelledby="friend-heading">
-          <h2 id="friend-heading" class="friend-heading">Play a friend live</h2>
+          <h2 id="friend-heading" class="friend-heading">Play a friend live (1v1)</h2>
           <p class="friend-copy">Share a room code. Both players see each round together.</p>
           <form class="friend-form">
             <label class="friend-field">
@@ -79,55 +127,88 @@ export function renderStartScreen(
       : "";
 
   root.innerHTML = `
-    <main class="start-screen">
+    <main class="start-screen ${hasEnhancedModes ? "start-screen--full" : ""}">
       <header class="masthead">
         <p class="wordmark">A tiny game about your choices</p>
         <p class="game-length">3–5 minutes</p>
       </header>
 
-      <section class="intro" aria-labelledby="page-title">
+      <section class="intro ${hasEnhancedModes ? "intro--wide" : ""}" aria-labelledby="page-title">
         ${roomBanner}
         ${challengeBanner}
-        <div class="opponent" aria-hidden="true">
-          <svg viewBox="0 0 176 142" role="presentation">
-            <path d="M88 4v16" class="antenna" />
-            <circle cx="88" cy="8" r="5" class="antenna-light" />
-            <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
-            <rect x="2" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
-            <rect x="161" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
-            <ellipse cx="60" cy="69" rx="10" ry="13" class="robot-eye" />
-            <ellipse cx="116" cy="69" rx="10" ry="13" class="robot-eye" />
-            <path d="M68 101q20 16 40 0" class="robot-mouth" />
-            <circle cx="31" cy="94" r="4" class="robot-bolt" />
-            <circle cx="145" cy="94" r="4" class="robot-bolt" />
-          </svg>
+        <div class="intro-hero-grid">
+          <div class="intro-bot-col">
+            <div class="opponent" aria-hidden="true">
+              <svg viewBox="0 0 176 142" role="presentation">
+                <path d="M88 4v16" class="antenna" />
+                <circle cx="88" cy="8" r="5" class="antenna-light" />
+                <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
+                <rect x="2" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
+                <rect x="161" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
+                <ellipse cx="60" cy="69" rx="10" ry="13" class="robot-eye" />
+                <ellipse cx="116" cy="69" rx="10" ry="13" class="robot-eye" />
+                <path d="M68 101q20 16 40 0" class="robot-mouth" />
+                <circle cx="31" cy="94" r="4" class="robot-bolt" />
+                <circle cx="145" cy="94" r="4" class="robot-bolt" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="intro-copy-col">
+            <p class="eyebrow">Six choices. Twelve face-offs.</p>
+            <h1 id="page-title">How predictable are you?</h1>
+            <p class="description">
+              Make a few quick calls. Then see if a tiny machine can get inside your head
+              — or if you can outsmart it.
+            </p>
+
+            ${algoSelectorHtml}
+
+            <div class="primary-cta-row">
+              <button class="play-button" type="button">Play</button>
+            </div>
+
+            ${extraModesHtml}
+            ${friendSection}
+
+            <p class="privacy-note">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <rect x="4" y="8" width="12" height="9" rx="2" />
+                <path d="M7 8V5a3 3 0 0 1 6 0v3" />
+              </svg>
+              Answers stay on this device
+            </p>
+            ${storageBanner}
+          </div>
         </div>
-
-        <p class="eyebrow">Six choices. Twelve face-offs.</p>
-        <h1 id="page-title">How predictable are you?</h1>
-        <p class="description">
-          Make a few quick calls. Then see if a tiny machine can get inside your head
-          — or if you can outsmart it.
-        </p>
-
-        <button class="play-button" type="button">Play</button>
-        ${friendSection}
-        <p class="privacy-note">
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <rect x="4" y="8" width="12" height="9" rx="2" />
-            <path d="M7 8V5a3 3 0 0 1 6 0v3" />
-          </svg>
-          Answers stay on this device
-        </p>
-        ${storageBanner}
       </section>
       <footer class="footer">No account. No pressure. Just twelve guesses.</footer>
     </main>
   `;
 
   if (options.onPlay) {
-    const playButton = root.querySelector<HTMLButtonElement>(".play-button");
-    playButton?.addEventListener("click", options.onPlay);
+    root
+      .querySelector<HTMLButtonElement>(".play-button")
+      ?.addEventListener("click", options.onPlay);
+  }
+  if (options.onStartBlitz) {
+    root
+      .querySelector<HTMLButtonElement>('[data-mode="blitz"]')
+      ?.addEventListener("click", options.onStartBlitz);
+  }
+  if (options.onStartDaily) {
+    root
+      .querySelector<HTMLButtonElement>('[data-mode="daily"]')
+      ?.addEventListener("click", options.onStartDaily);
+  }
+  if (options.onSelectAlgorithm) {
+    root
+      .querySelector<HTMLSelectElement>("#start-algo-select")
+      ?.addEventListener("change", (e) => {
+        const val = (e.currentTarget as HTMLSelectElement)
+          .value as PredictorAlgorithm;
+        options.onSelectAlgorithm?.(val);
+      });
   }
 
   const form = root.querySelector<HTMLFormElement>(".friend-form");
@@ -145,43 +226,45 @@ export function renderStartScreen(
     const setBusy = (busy: boolean): void => {
       if (joinButton) joinButton.disabled = busy;
       if (createButton) createButton.disabled = busy;
-      form.setAttribute("aria-busy", String(busy));
     };
 
-    const run = async (task: () => Promise<void>): Promise<void> => {
-      if (feedback) feedback.textContent = "";
+    const setFeedback = (message: string): void => {
+      if (feedback) feedback.textContent = message;
+    };
+
+    createButton?.addEventListener("click", async () => {
+      if (!options.onCreateRoom) return;
       setBusy(true);
+      setFeedback("Creating room...");
       try {
-        await task();
-      } catch (error) {
-        if (feedback) {
-          feedback.textContent =
-            error instanceof Error
-              ? error.message
-              : "Could not reach the room server. Try again.";
-        }
+        await options.onCreateRoom(nameInput?.value ?? "");
+      } catch (err) {
+        setFeedback(
+          err instanceof Error ? err.message : "Could not create room.",
+        );
         setBusy(false);
       }
-    };
+    });
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!options.onJoinRoom) return;
       const code = normalizeRoomCode(codeInput?.value ?? "");
       if (!code) {
-        if (feedback) {
-          feedback.textContent =
-            "Enter the 6-character room code from your friend.";
-        }
+        setFeedback("Enter a 6-character room code.");
         codeInput?.focus();
         return;
       }
-      void run(() => options.onJoinRoom!(code, nameInput?.value ?? ""));
-    });
-
-    createButton?.addEventListener("click", () => {
-      if (!options.onCreateRoom) return;
-      void run(() => options.onCreateRoom!(nameInput?.value ?? ""));
+      setBusy(true);
+      setFeedback("Joining room...");
+      try {
+        await options.onJoinRoom(code, nameInput?.value ?? "");
+      } catch (err) {
+        setFeedback(
+          err instanceof Error ? err.message : "Could not join room.",
+        );
+        setBusy(false);
+      }
     });
   }
 }

@@ -6,6 +6,7 @@ import type {
   DealtQuestion,
   FoolingAnswer,
   MachineReaction,
+  PredictorAlgorithm,
   RecordedChoice,
   ScoredRound,
   SessionSnapshot,
@@ -17,11 +18,13 @@ export function createInitialSnapshot(
   seed: string = generateRandomSeed(),
   deckVersion: number = CURRENT_DECK_VERSION,
   startInWarmup = true,
+  algorithm: PredictorAlgorithm = "ensemble",
 ): SessionSnapshot {
   return {
     snapshotVersion: SNAPSHOT_VERSION,
     deckVersion,
     seed,
+    algorithm,
     phase: startInWarmup ? "warmup" : "start",
     currentIndex: 0,
     warmupChoices: [],
@@ -133,6 +136,8 @@ export function freezeScoredRound(snapshot: SessionSnapshot): SessionSnapshot {
     snapshot.deckVersion,
     snapshot.seed,
     roundId,
+    snapshot.scoredRounds,
+    snapshot.algorithm ?? "ensemble",
   );
 
   const newRound: ScoredRound = {
@@ -275,6 +280,24 @@ export function getMachineReaction(snapshot: SessionSnapshot): MachineReaction {
   if (player > machine) return "nervous";
   if (machine > player + 1) return "smug";
   return "neutral";
+}
+
+export function getCurrentStreak(snapshot: SessionSnapshot): {
+  owner: "machine" | "player" | null;
+  count: number;
+} {
+  const completed = snapshot.scoredRounds.filter((r) => r.hit !== null);
+  if (completed.length === 0) return { owner: null, count: 0 };
+  const lastHit = completed[completed.length - 1]!.hit;
+  let count = 0;
+  for (let i = completed.length - 1; i >= 0; i -= 1) {
+    if (completed[i]!.hit === lastHit) {
+      count += 1;
+    } else {
+      break;
+    }
+  }
+  return { owner: lastHit ? "machine" : "player", count };
 }
 
 export function getRevealReactionLine(
