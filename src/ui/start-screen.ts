@@ -1,5 +1,6 @@
 import { normalizeRoomCode } from "../game/duel";
 import { ALGORITHM_CATALOG } from "../game/predictor";
+import type { LifetimeStats } from "../game/stats";
 import type { PredictorAlgorithm } from "../game/types";
 
 export interface StartScreenOptions {
@@ -10,6 +11,10 @@ export interface StartScreenOptions {
   onSelectAlgorithm?: (algo: PredictorAlgorithm) => void;
   onCreateRoom?: (name: string) => Promise<void>;
   onJoinRoom?: (code: string, name: string) => Promise<void>;
+  stats?: LifetimeStats;
+  onResetStats?: () => void;
+  soundEnabled?: boolean;
+  onToggleSound?: () => void;
   savedName?: string;
   challengeNotice?: string | null;
   roomNotice?: string | null;
@@ -53,7 +58,7 @@ export function renderStartScreen(
   const selectedAlgo = options.selectedAlgorithm ?? "ensemble";
   const algoSelectorHtml = options.onSelectAlgorithm
     ? `<div class="start-algo-bar">
-         <label for="start-algo-select">Machine brain:</label>
+         <label for="start-algo-select">Difficulty:</label>
          <select id="start-algo-select">
            ${ALGORITHM_CATALOG.map(
              (a) =>
@@ -61,6 +66,28 @@ export function renderStartScreen(
            ).join("")}
          </select>
        </div>`
+    : "";
+
+  const statsHtml =
+    options.stats && options.stats.gamesPlayed > 0
+      ? `<div class="stats-strip" aria-label="Your local stats">
+           <span>Played: <strong>${options.stats.gamesPlayed}</strong></span>
+           <span>Your wins: <strong>${options.stats.playerWins}</strong></span>
+           <span>Avg predictability: <strong>${
+             options.stats.totalScoredRounds > 0
+               ? Math.round(
+                   (options.stats.totalMachineHits /
+                     options.stats.totalScoredRounds) *
+                     100,
+                 )
+               : 0
+           }%</strong></span>
+           ${options.onResetStats ? `<button type="button" class="stats-reset-btn" data-action="reset-stats">Clear</button>` : ""}
+         </div>`
+      : "";
+
+  const soundBtnHtml = options.onToggleSound
+    ? `<button type="button" class="sound-toggle" data-action="toggle-sound" aria-pressed="${Boolean(options.soundEnabled)}">${options.soundEnabled ? "Sound: On" : "Sound: Off"}</button>`
     : "";
 
   const extraModesHtml =
@@ -130,7 +157,10 @@ export function renderStartScreen(
     <main class="start-screen ${hasEnhancedModes ? "start-screen--full" : ""}">
       <header class="masthead">
         <p class="wordmark">A tiny game about your choices</p>
-        <p class="game-length">3–5 minutes</p>
+        <div class="masthead-right">
+          ${soundBtnHtml}
+          <p class="game-length">3–5 minutes</p>
+        </div>
       </header>
 
       <section class="intro ${hasEnhancedModes ? "intro--wide" : ""}" aria-labelledby="page-title">
@@ -169,6 +199,7 @@ export function renderStartScreen(
             </div>
 
             ${extraModesHtml}
+            ${statsHtml}
             ${friendSection}
 
             <p class="privacy-note">
@@ -209,6 +240,16 @@ export function renderStartScreen(
           .value as PredictorAlgorithm;
         options.onSelectAlgorithm?.(val);
       });
+  }
+  if (options.onToggleSound) {
+    root
+      .querySelector<HTMLButtonElement>('[data-action="toggle-sound"]')
+      ?.addEventListener("click", options.onToggleSound);
+  }
+  if (options.onResetStats) {
+    root
+      .querySelector<HTMLButtonElement>('[data-action="reset-stats"]')
+      ?.addEventListener("click", options.onResetStats);
   }
 
   const form = root.querySelector<HTMLFormElement>(".friend-form");

@@ -23,24 +23,24 @@ export interface AlgorithmMeta {
 
 export const ALGORITHM_CATALOG: readonly AlgorithmMeta[] = [
   {
-    id: "ensemble",
-    name: "Adaptive Hedge",
-    tagline: "6-expert meta-learner that shifts weights live",
+    id: "streak",
+    name: "Easy — Casual Guesser",
+    tagline: "Watches your last few picks",
   },
   {
     id: "shannon",
-    name: "Shannon N-Gram",
-    tagline: "Markov 1/2/3-step rhythm & alternation hunter",
+    name: "Medium — Pattern Spotter",
+    tagline: "Catches Left/Right rhythms & streaks",
   },
   {
     id: "psych",
-    name: "Behavioral Profiler",
-    tagline: "Tracks risk/agency drive & post-hit tilt",
+    name: "Hard — Mind Reader",
+    tagline: "Studies your risk & choice habits",
   },
   {
-    id: "streak",
-    name: "Recency Pulse",
-    tagline: "Fast-decay short-window habit & streak tracker",
+    id: "ensemble",
+    name: "Expert — Adaptive AI",
+    tagline: "Learns your habits & adapts live",
   },
 ];
 

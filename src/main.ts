@@ -4,11 +4,13 @@ import {
   createBlitzState,
   submitBlitzTap,
 } from "./game/blitz";
+import { SCORED_COUNT } from "./game/deck";
 import {
   advanceFromReveal,
   beginPlayFromStart,
   createInitialSnapshot,
   freezeScoredRound,
+  getScores,
   setFoolingSelfReport,
   submitScoredChoice,
   submitWarmupChoice,
@@ -18,6 +20,11 @@ import type { DuelSeat, DuelState } from "./game/duel";
 import { CURRENT_DECK_VERSION, generateRandomSeed } from "./game/prng";
 import { createSessionAdapter } from "./game/session";
 import { parseChallengeFragment } from "./game/share-link";
+import {
+  clearLifetimeStats,
+  loadLifetimeStats,
+  recordCompletedRun,
+} from "./game/stats";
 import type {
   ChoiceSide,
   FoolingAnswer,
@@ -41,6 +48,14 @@ import {
   renderJoinRoomScreen,
   renderOnlineRoomScreen,
 } from "./ui/screens/room-screen";
+import {
+  isSoundEnabled,
+  playClick,
+  playHit,
+  playMiss,
+  playVictory,
+  toggleSound,
+} from "./ui/sfx";
 import { renderStartScreen } from "./ui/start-screen";
 
 const appRoot = document.querySelector<HTMLElement>("#app");
@@ -192,15 +207,28 @@ function handleStartDaily(): void {
 
 function handleSelectSide(side: ChoiceSide): void {
   if (state.phase === "warmup") {
+    playClick();
     commit(submitWarmupChoice(state, side));
   } else if (state.phase === "faceoff") {
-    commit(submitScoredChoice(state, side));
+    const next = submitScoredChoice(state, side);
+    const round = next.scoredRounds[next.currentIndex];
+    if (round?.hit === true) playHit();
+    else if (round?.hit === false) playMiss();
+    commit(next);
   }
 }
 
 function handleNext(): void {
   if (state.phase === "reveal") {
-    commit(advanceFromReveal(state));
+    const next = advanceFromReveal(state);
+    if (next.phase === "report") {
+      const { machine, player } = getScores(next);
+      recordCompletedRun(machine, player, SCORED_COUNT);
+      playVictory();
+    } else {
+      playClick();
+    }
+    commit(next);
   }
 }
 
@@ -360,7 +388,12 @@ function render(): void {
     renderBlitzScreen(app, blitzState, {
       onTap: (side) => {
         if (!blitzState) return;
-        blitzState = submitBlitzTap(blitzState, side);
+        const next = submitBlitzTap(blitzState, side);
+        const last = next.rounds[next.rounds.length - 1];
+        if (next.done) playVictory();
+        else if (last?.hit) playHit();
+        else playMiss();
+        blitzState = next;
         render();
       },
       onChangeAlgorithm: (algo) => {
@@ -414,6 +447,16 @@ function render(): void {
       selectedAlgorithm,
       onSelectAlgorithm: (algo) => {
         selectedAlgorithm = algo;
+        render();
+      },
+      stats: loadLifetimeStats(),
+      onResetStats: () => {
+        clearLifetimeStats();
+        render();
+      },
+      soundEnabled: isSoundEnabled(),
+      onToggleSound: () => {
+        toggleSound();
         render();
       },
       onCreateRoom: handleCreateRoom,

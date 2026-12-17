@@ -62,7 +62,8 @@ export function renderBlitzScreen(
              ROUND ${lastRound.roundNumber}: ${lastRound.hit ? "✓ MACHINE HIT" : "★ YOU DODGED"}
            </span>
            <p class="reveal-comparison">
-             You tapped <strong>${lastRound.chosenSide.toUpperCase()}</strong> · Machine guessed <strong>${lastRound.predictedSide.toUpperCase()}</strong>. Next prediction is sealed!
+             You tapped <strong>${lastRound.chosenSide.toUpperCase()}</strong> · Machine guessed <strong>${lastRound.predictedSide.toUpperCase()}</strong>
+             (${Math.round(Math.max(lastRound.probabilityLeft, 1 - lastRound.probabilityLeft) * 100)}% confidence). Next prediction is sealed!
            </p>
          </div>`
       : `<div class="prediction-seal prediction-seal--locked">
@@ -84,7 +85,7 @@ export function renderBlitzScreen(
         <div class="machine-booth">
           ${renderOpponentSvg(reaction)}
           <div class="algo-picker">
-            <label for="blitz-algo-select">Machine Brain</label>
+            <label for="blitz-algo-select">Difficulty</label>
             <select id="blitz-algo-select">${algoOptions}</select>
           </div>
         </div>
