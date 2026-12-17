@@ -16,6 +16,9 @@ This document defines the game mechanics from the PRD. PRD sections 3 through 5 
 | Frozen prediction | The prediction, evidence counts, and round ID stored before input. |
 | Hit | A scored round where the prediction matches the player's side. |
 | Miss | A scored round where the prediction differs from the player's side. |
+| Predictor | The online player who locks a guess for the current round. |
+| Chooser | The online player who picks an option in the current round. |
+| Dodge | An online round where the chooser picks a side that differs from the guess. |
 
 Use these terms consistently in code, tests, and copy.
 
@@ -36,6 +39,23 @@ flowchart TD
 ```
 
 Each game draws 18 prompts: 6 warm-up choices and 12 scored rounds, with six prompts per category. Warm-up choices award no points and train the machine.
+
+## Live 1v1 duels
+
+Live duels are a disclosed scope change from the static-only PRD. Two players share a room code and play the twelve scored prompts together.
+
+- Seat 1 predicts in odd rounds. Seat 2 predicts in even rounds.
+- The predictor locks a guess first. The chooser picks after the guess is sealed.
+- The server hides the sealed guess from the chooser until the reveal.
+- The server accepts only the active seat and the first action per step.
+- Each completed round awards one point.
+- A hit pays the predictor. A miss or dodge pays the chooser.
+- The higher score after twelve rounds wins. A 6–6 score is a draw.
+- Both players must accept a rematch. A rematch uses a new seed and deck.
+- Either player can leave. Leave resets the room to the lobby.
+- The server stores room state for reconnect. Empty rooms clear their storage.
+
+The online duel uses the same prompt bank and seeded deck generator as solo play. It awards no warm-up points and does not run the solo report titles.
 
 ## Deck and seed
 

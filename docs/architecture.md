@@ -1,88 +1,128 @@
 # Architecture
 
-The game is a static, client-only web app. It builds to static files and needs no server runtime.
+The game has two play paths. Solo play is a static, client-only web app. Live 1v1 duels add a Cloudflare Worker and one Durable Object per room code.
+
+Online duels are a disclosed scope change. The PRD asks for a static app with no Worker. Solo play keeps that constraint. Online play needs a server to hide guesses and share state.
 
 ```mermaid
 flowchart TD
-    Entry["src/main.ts"] --> UI["UI screens"]
-    UI --> Engine["Game engine (pure TypeScript)"]
-    Engine --> Deck["Seeded deck generator"]
-    Engine --> Predictor["Prediction model"]
-    Engine --> Report["Scoring and report templates"]
-    UI --> Session["Session adapter"]
+    Solo["Solo client (static dist)"] --> Engine["Pure game engine and deck"]
+    Engine --> Session["Session adapter"]
     Session --> SessionStore["sessionStorage"]
     Session --> Memory["In-memory fallback"]
-    UI --> Card["Canvas card export"]
-    UI --> Link["Challenge URL builder"]
-    Link --> Fragment["URL fragment: deck version and seed"]
+    Solo --> Card["Canvas card export"]
+    Solo --> Link["Challenge URL fragment"]
+
+    Online["Online client"] -->|"POST /api/rooms"| Worker["Cloudflare Worker"]
+    Worker -->|"WebSocket /api/room/:code"| Room["Durable Object Room"]
+    Room --> Storage["SQLite-backed DO storage"]
+    Room -->|"Per-seat state views"| Online
+    Worker --> Assets["Static assets (dist)"]
 ```
 
-This flow keeps prediction, scoring, and report logic independent from the DOM. Pure functions accept explicit inputs and return explicit results. This boundary makes the PRD simulations and determinism tests practical.
+Solo engine functions stay pure and deterministic. The online duel engine is also pure TypeScript. The Durable Object owns room state and applies only valid actions.
 
 ## Stack choices
 
 | Need | Choice | Cost control |
 | --- | --- | --- |
-| Application | Vite, TypeScript, HTML, and CSS | Build locally with open-source tools. |
-| Content and scoring | Bundled JSON and pure TypeScript functions | Use no API keys or model downloads. |
-| Session | Browser `sessionStorage` with memory fallback | Use no database or account. |
-| Art and export | Original SVG, system fonts, and browser Canvas | Use no stock assets, paid fonts, or image APIs. |
-| Tests | Vitest and Playwright run locally | Use no hosted CI requirement. |
-| Hosting | Cloudflare Pages Free with a `pages.dev` address | Upload only the static `dist` directory. |
+| Client | Vite, TypeScript, HTML, and CSS | Open-source local tools. |
+| Content and solo scoring | Bundled JSON and pure TypeScript | No API keys or model downloads. |
+| Online transport | Cloudflare Worker WebSockets | Workers Free plan only. |
+| Online room state | SQLite-backed Durable Object per room | Free plan only. Hibernation avoids idle duration charges. |
+| Solo session | `sessionStorage` with memory fallback | No database or account. |
+| Online seat recovery | Random seat token in `sessionStorage` and `localStorage` | No account or login. |
+| Art and export | Inline SVG, system fonts, and Canvas | No stock assets, paid fonts, or image APIs. |
+| Tests | Vitest and Playwright | Run locally. |
+| Hosting | Cloudflare Worker and static assets | Free plan only. Static solo also works on any static host. |
 
-Cloudflare free limits are vendor claims. Free plan terms can change, so recheck limits before launch.
+Provider limits below are vendor claims from December 2026. Recheck limits before launch because terms can change.
+
+- Workers Free: 100,000 requests per day and 10 ms CPU per invocation.
+- Assets: 20,000 static asset files per Worker version.
+- Durable Objects Free limits: 100,000 requests per day and 13,000 GB-s duration per day.
+- Durable Objects Free storage: 5 million row reads per day, 100,000 row writes per day, and 5 GB.
+- Durable Object requests include HTTP requests, WebSocket messages, and alarms. WebSocket messages bill at 20:1.
+- SQLite-backed Durable Objects are the free plan option.
+- The Hibernation WebSocket API avoids idle duration charges. The client sends no server ping loop.
+
+The Worker stores no analytics, ads, or user tracking. A room expires 24 hours after its last update.
 
 ## Current files
 
 | Path | Role |
 | --- | --- |
-| `src/main.ts` | Mounts `#app` and renders the start screen. |
-| `src/ui/start-screen.ts` | Renders the start screen markup. |
-| `src/ui/start-screen.test.ts` | Tests start screen content and structure with Vitest. |
-| `src/game/types.ts` | Defines `Category`, `ChoiceSide`, `AnswerOption`, `Question`, `RecordedChoice`, and `FrozenPrediction`. |
-| `src/style.css` | Defines layout, colors, focus style, and reduced-motion rules. |
-| `e2e/start-screen.spec.ts` | Tests start screen visibility and 320px width with Playwright. |
-| `index.html` | Provides `#app` and page metadata. |
-| `package.json` | Defines development, build, unit test, and E2E scripts. |
-| `vite.config.ts` | Configures Vitest with jsdom. |
-| `playwright.config.ts` | Configures desktop Chrome against `http://127.0.0.1:4173`. |
-| `tsconfig.json` | Enables strict TypeScript checking for `src`. |
+| `src/main.ts` | Routes solo, join, and online room screens. Handles keyboard input and room lifecycle. |
+| `src/game/types.ts` | Defines categories, choices, prompts, snapshots, and reports. |
+| `src/game/questions.json` | Stores the 36-prompt bank and matched pairs. |
+| `src/game/prng.ts` | Provides seeded random values and the current deck version. |
+| `src/game/deck.ts` | Builds seeded warm-up and scored decks. |
+| `src/game/predictor.ts` | Computes the machine prediction, evidence, and explanation. |
+| `src/game/engine.ts` | Runs solo warm-up, face-off, reveal, and report state. |
+| `src/game/report.ts` | Builds solo report data, titles, and observations. |
+| `src/game/session.ts` | Saves and restores solo snapshots with validation and memory fallback. |
+| `src/game/share-link.ts` | Encodes and parses deck version and seed in the URL fragment. |
+| `src/game/share-card.ts` | Draws the share card on Canvas and builds share text. |
+| `src/game/duel.ts` | Pure online duel state, scoring, rematch, and per-seat views. |
+| `src/game/protocol.ts` | Validates WebSocket messages and builds room URLs. |
+| `src/net/room-client.ts` | Manages room creation, WebSocket reconnect, seat tokens, and actions. |
+| `src/ui/start-screen.ts` | Renders solo play plus friend room create and join controls. |
+| `src/ui/screens/` | Renders solo play, solo report, join room, lobby, duel, report, and error screens. |
+| `worker/index.ts` | Serves `/api/rooms` and routes `/api/room/:code` to a Durable Object. |
+| `worker/room.ts` | Implements the `Room` Durable Object with hibernating WebSockets, storage, and expiry. |
+| `wrangler.jsonc` | Configures Worker assets, the `ROOM` binding, and the SQLite migration. |
+| `src/style.css` | Defines layout, colors, focus styles, and reduced-motion rules. |
+| `e2e/online-duel.spec.ts` | Tests two-player play, reconnect, rematch, leave, and room-full rejection. |
 | `How-Predictable-Are-You-PRD.md` | Defines product requirements and remains unchanged. |
 
-## Proposed module boundaries
+## Online room rules
 
-These paths are proposals. Choose names during implementation without changing the boundaries.
-
-| Proposed path | Responsibility |
-| --- | --- |
-| `src/game/questions.json` | Stores the bundled prompt bank and matched pair metadata. |
-| `src/game/deck.ts` | Generates seeded decks, block order, and side placement. |
-| `src/game/predictor.ts` | Computes signal estimates, weighted probability, explanation, and tie break. |
-| `src/game/engine.ts` | Freezes rounds, accepts first choices, scores them, and updates history. |
-| `src/game/report.ts` | Builds report data, title selection, and template observations. |
-| `src/game/session.ts` | Serializes and restores session snapshots with schema checks. |
-| `src/game/share-link.ts` | Encodes and parses deck version and seed in the URL fragment. |
-| `src/ui/screens/` | Renders start, warm-up, face-off, reveal, report, and rematch screens. |
-| `src/ui/card.ts` | Draws the share card with Canvas. |
-
-Keep prediction, scoring, deck generation, and report generation pure and deterministic.
+- `POST /api/rooms` returns a 6-character room code.
+- A WebSocket connects to `/api/room/:code`.
+- The first join takes seat 1. The second join takes seat 2 and starts the match.
+- A third join receives a room-full error.
+- Seat tokens allow reconnect to the same seat.
+- The server assigns predictor and chooser by seat and round number.
+- The server validates turn order and accepts only the first action per step.
+- The server hides the current prediction from the chooser until reveal.
+- Each completed round awards one point. The higher total wins. A 6–6 score is a draw.
+- Rematch needs both seats. It starts with a new random seed and deck.
+- A leave action resets the room to the lobby and removes the leaving seat.
+- An empty room clears storage. An inactive room expires after 24 hours.
 
 ## Storage and privacy
 
-- Persist a session snapshot after each completed step.
-- Store the frozen prediction before accepting a choice.
-- Restore the snapshot on refresh when `sessionStorage` works.
-- Use in-memory state when storage is blocked.
+Solo play:
+
+- Persist a snapshot after each completed step.
+- Restore the snapshot after refresh when `sessionStorage` works.
+- Use memory fallback when storage is blocked.
 - Explain that refresh loses progress when storage is blocked.
-- Clear stored session data on reset.
-- Keep answers and scores on the device.
-- The app sends no answers or scores to a server.
-- Hosting still sees ordinary web requests.
-- Allow inspection through developer tools. Keep competition casual.
+- Clear saved session data on reset.
+
+Online play:
+
+- Send the player name, room code, seat token, and game actions to the room server.
+- Store the active room state and seat tokens in Durable Object storage.
+- Store the local seat token in `sessionStorage` and `localStorage` for reconnect.
+- Keep solo session data and online room data separate.
+- Send no online answers to solo storage. Send no solo data to the room server.
+- Show a clear privacy note near online controls.
 - Do not add tracking, ads, paid features, or analytics.
 
 ## Hosting and build
 
-Run `npm run build` to type-check and create `dist/`. Deploy only the static `dist` directory with Cloudflare Pages Direct Upload. Do not include Functions, Workers, paid add-ons, analytics scripts, external CDNs, or a purchased domain. Keep the production build under 2 MB.
+Run `npm run build` to type-check client and Worker code and create `dist/`. The client bundle stays under 2 MB. `dist/` remains playable as a static solo site on any HTTP server.
 
-If a free limit is reached, defer deployment or serve files locally. Never upgrade automatically. The game must stay playable from any static HTTP server. Recheck Cloudflare free limits before launch because terms can change.
+Run `npm run deploy:worker` to deploy the Worker, Durable Object binding, and `dist/` assets. The deployment needs a logged-in Cloudflare account on the free plan. Never upgrade automatically. No paid plan or add-on is required or configured.
+
+Without a Worker, online controls show a clear unavailable error. Solo play still works.
+
+## Limitations
+
+- Online play needs network access and a running Worker.
+- There is no account system, friend list, matchmaking, ranking, or chat.
+- Seat tokens protect a seat, but this stays a casual game.
+- A room holds two players and one match. Players share the room link outside the app.
+- The Worker stores only active room data and expires rooms after 24 hours.
+- Local Wrangler tests do not prove production latency or free-tier usage.

@@ -62,6 +62,20 @@ Add card export, seeded links, recovery, accessibility, and static deployment.
 - [ ] Deploy only the static `dist` directory to Cloudflare Pages Direct Upload. Verify no Functions, Workers, analytics, external CDNs, or paid add-ons exist. Recheck Cloudflare free limits before launch because terms can change. Never upgrade automatically. Defer deployment or serve locally if a free limit is reached.
 - [ ] Run a ten-person playtest and record results manually with consent. Verify against the playtest targets in `testing.md`. Target 8 unassisted finishes under five minutes and 6 players who explain one prediction. Target 4 voluntary rematches or shares. These numbers are targets, not measured outcomes.
 
+## Phase 4: Live 1v1 duels (scope change)
+
+The PRD asks for a static-only app. Live duels need an authoritative server. Disclose this scope change and keep solo play static.
+
+- [x] Choose Cloudflare Workers and SQLite-backed Durable Objects with hibernating WebSockets. Verify free-plan limits as vendor claims and document the scope change.
+- [x] Add a pure online duel engine and wire protocol. Verify with `npm test -- src/game/duel.test.ts`.
+- [x] Add the Worker room API and one Durable Object per room code. Verify with `npm run typecheck:worker` and local Wrangler checks.
+- [x] Add join, lobby, play, reveal, report, reconnect, rematch, leave, and error UI. Verify with `npm run test:e2e`.
+- [x] Add an online E2E test for two players, reload reconnect, rematch, leave, and third-player rejection. Verify with `npm run test:e2e`.
+- [x] Document online privacy, storage, provider limits, and the separate static solo path. Verify README and docs match code.
+- [ ] Deploy with `npm run deploy:worker` and verify the live URL in two real browsers. This needs a Cloudflare login.
+- [ ] Measure free-tier usage for a full live match. Compare requests, duration, row reads, row writes, and storage with published limits.
+- [ ] Test the online flow on mobile Safari, Firefox, and blocked storage. Test the server-unavailable screen.
+
 ## Launch gate
 
 - [ ] Pass every check in [`testing.md`](testing.md), including the PRD launch checklist. Verify all rows pass.
@@ -71,6 +85,8 @@ Add card export, seeded links, recovery, accessibility, and static deployment.
 | Experiment | Status |
 | --- | --- |
 | Defer the daily shared deck. | Deferred |
-| Defer pass-and-play duels. | Deferred |
+| Replace pass-and-play duels with live 1v1 duels. | Replaced by Phase 4 |
 | Defer a mode where players predict a friend's answers. | Deferred |
 | Defer live matchmaking, global rankings, and population comparisons until a maintenance reason exists. | Deferred |
+| Defer accounts, friend lists, and chat. | Deferred |
+| Use paid real-time services. | Rejected, $0 goal |
