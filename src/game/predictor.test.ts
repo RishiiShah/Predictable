@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BLITZ_TOTAL_ROUNDS, createBlitzState, getBlitzScores, submitBlitzTap } from "./blitz";
+import { RPS_TOTAL_ROUNDS, createRpsState, getRpsScores, submitRpsMove } from "./rps";
 import { SCORED_COUNT, WARMUP_COUNT, generateDeck } from "./deck";
 import {
   advanceFromReveal,
@@ -230,6 +231,18 @@ describe("Prediction model & game engine", () => {
     expect(blitz.rounds).toHaveLength(20);
     const scores = getBlitzScores(blitz);
     expect(scores.machine + scores.player).toBe(20);
+    expect(scores.machine).toBeGreaterThan(10);
+  });
+
+  it("runs 15-round Rock Paper Scissors AI and catches repeating throws", () => {
+    let rps = createRpsState("rps-seed");
+    for (let i = 0; i < RPS_TOTAL_ROUNDS; i += 1) {
+      rps = submitRpsMove(rps, "rock");
+    }
+    expect(rps.done).toBe(true);
+    expect(rps.rounds).toHaveLength(15);
+    const scores = getRpsScores(rps);
+    expect(scores.machine + scores.player + scores.ties).toBe(15);
     expect(scores.machine).toBeGreaterThan(10);
   });
 });

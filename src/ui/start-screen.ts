@@ -6,6 +6,7 @@ import type { PredictorAlgorithm } from "../game/types";
 export interface StartScreenOptions {
   onPlay?: () => void;
   onStartBlitz?: () => void;
+  onStartRps?: () => void;
   onStartDaily?: () => void;
   selectedAlgorithm?: PredictorAlgorithm;
   onSelectAlgorithm?: (algo: PredictorAlgorithm) => void;
@@ -36,6 +37,7 @@ export function renderStartScreen(
 ): void {
   const hasEnhancedModes = Boolean(
     options.onStartBlitz ||
+      options.onStartRps ||
       options.onStartDaily ||
       options.onCreateRoom ||
       options.onJoinRoom,
@@ -44,7 +46,7 @@ export function renderStartScreen(
   const challengeBanner = options.challengeNotice
     ? `<p class="notice-banner notice-banner--warning" role="status">${escapeHtml(options.challengeNotice)}</p>`
     : options.isChallengeDeck
-      ? `<p class="notice-banner notice-banner--info" role="status">Friend's deck loaded — same questions, fresh machine.</p>`
+      ? `<p class="notice-banner notice-banner--info" role="status">Friend's deck loaded: same questions, fresh machine.</p>`
       : "";
 
   const roomBanner = options.roomNotice
@@ -56,15 +58,24 @@ export function renderStartScreen(
     : "";
 
   const selectedAlgo = options.selectedAlgorithm ?? "ensemble";
+  const activeAlgoMeta =
+    ALGORITHM_CATALOG.find((a) => a.id === selectedAlgo) ??
+    ALGORITHM_CATALOG[3]!;
+
   const algoSelectorHtml = options.onSelectAlgorithm
-    ? `<div class="start-algo-bar">
-         <label for="start-algo-select">Difficulty:</label>
-         <select id="start-algo-select">
+    ? `<div class="difficulty-box" role="group" aria-label="Difficulty level">
+         <div class="difficulty-pills">
            ${ALGORITHM_CATALOG.map(
              (a) =>
-               `<option value="${a.id}" ${a.id === selectedAlgo ? "selected" : ""}>${escapeHtml(a.name)} — ${escapeHtml(a.tagline)}</option>`,
+               `<button
+                  type="button"
+                  class="difficulty-pill ${a.id === selectedAlgo ? "is-active" : ""}"
+                  data-algo="${a.id}"
+                  aria-pressed="${a.id === selectedAlgo}"
+                >${escapeHtml(a.name)}</button>`,
            ).join("")}
-         </select>
+         </div>
+         <p class="difficulty-caption">${escapeHtml(activeAlgoMeta.tagline)}</p>
        </div>`
     : "";
 
@@ -91,24 +102,35 @@ export function renderStartScreen(
     : "";
 
   const extraModesHtml =
-    options.onStartBlitz || options.onStartDaily
-      ? `<div class="mode-grid" role="group" aria-label="Solo &amp; daily modes">
-           ${
-             options.onStartBlitz
-               ? `<button class="mode-card" type="button" data-mode="blitz">
-                    <span class="mode-card-title">Mind-Read Blitz</span>
-                    <span class="mode-card-sub">20 rapid Left/Right taps</span>
-                  </button>`
-               : ""
-           }
-           ${
-             options.onStartDaily
-               ? `<button class="mode-card" type="button" data-mode="daily">
-                    <span class="mode-card-title">Today's Daily Deck</span>
-                    <span class="mode-card-sub">Same 18 prompts for everyone</span>
-                  </button>`
-               : ""
-           }
+    options.onStartBlitz || options.onStartRps || options.onStartDaily
+      ? `<div class="modes-section">
+           <p class="section-kicker">More Prediction Games</p>
+           <div class="mode-grid" role="group" aria-label="Other prediction games">
+             ${
+               options.onStartBlitz
+                 ? `<button class="mode-card" type="button" data-mode="blitz">
+                      <span class="mode-card-title">Mind-Read Blitz</span>
+                      <span class="mode-card-sub">20 rapid Left/Right taps</span>
+                    </button>`
+                 : ""
+             }
+             ${
+               options.onStartRps
+                 ? `<button class="mode-card" type="button" data-mode="rps">
+                      <span class="mode-card-title">Rock · Paper · Scissors AI</span>
+                      <span class="mode-card-sub">15-round throw predictor</span>
+                    </button>`
+                 : ""
+             }
+             ${
+               options.onStartDaily
+                 ? `<button class="mode-card" type="button" data-mode="daily">
+                      <span class="mode-card-title">Today's Daily Deck</span>
+                      <span class="mode-card-sub">Same 18 prompts for everyone</span>
+                    </button>`
+                 : ""
+             }
+           </div>
          </div>`
       : "";
 
@@ -188,8 +210,8 @@ export function renderStartScreen(
             <p class="eyebrow">Six choices. Twelve face-offs.</p>
             <h1 id="page-title">How predictable are you?</h1>
             <p class="description">
-              Make a few quick calls. Then see if a tiny machine can get inside your head
-              — or if you can outsmart it.
+              Make a few quick calls, then see if a tiny machine can get inside your head
+              or if you can outsmart it.
             </p>
 
             ${algoSelectorHtml}
@@ -227,19 +249,23 @@ export function renderStartScreen(
       .querySelector<HTMLButtonElement>('[data-mode="blitz"]')
       ?.addEventListener("click", options.onStartBlitz);
   }
+  if (options.onStartRps) {
+    root
+      .querySelector<HTMLButtonElement>('[data-mode="rps"]')
+      ?.addEventListener("click", options.onStartRps);
+  }
   if (options.onStartDaily) {
     root
       .querySelector<HTMLButtonElement>('[data-mode="daily"]')
       ?.addEventListener("click", options.onStartDaily);
   }
   if (options.onSelectAlgorithm) {
-    root
-      .querySelector<HTMLSelectElement>("#start-algo-select")
-      ?.addEventListener("change", (e) => {
-        const val = (e.currentTarget as HTMLSelectElement)
-          .value as PredictorAlgorithm;
-        options.onSelectAlgorithm?.(val);
+    root.querySelectorAll<HTMLButtonElement>(".difficulty-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.algo as PredictorAlgorithm | undefined;
+        if (val) options.onSelectAlgorithm?.(val);
       });
+    });
   }
   if (options.onToggleSound) {
     root

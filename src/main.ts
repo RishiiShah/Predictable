@@ -18,6 +18,11 @@ import {
 import { normalizePlayerName, normalizeRoomCode } from "./game/duel";
 import type { DuelSeat, DuelState } from "./game/duel";
 import { CURRENT_DECK_VERSION, generateRandomSeed } from "./game/prng";
+import {
+  type RpsState,
+  createRpsState,
+  submitRpsMove,
+} from "./game/rps";
 import { createSessionAdapter } from "./game/session";
 import { parseChallengeFragment } from "./game/share-link";
 import {
@@ -44,6 +49,7 @@ import {
 import { renderBlitzScreen } from "./ui/screens/blitz-screen";
 import { renderPlayScreen } from "./ui/screens/play-screen";
 import { renderReportScreen } from "./ui/screens/report-screen";
+import { renderRpsScreen } from "./ui/screens/rps-screen";
 import {
   renderJoinRoomScreen,
   renderOnlineRoomScreen,
@@ -67,13 +73,13 @@ const app: HTMLElement = appRoot;
 const session = createSessionAdapter();
 const storageNotice = session.storageAvailable
   ? null
-  : "Session storage is blocked — refreshing this page will lose your progress.";
+  : "Session storage is blocked. Refreshing this page will lose your progress.";
 
 let challengeNotice: string | null = null;
 let isChallengeDeck = false;
 let startRoomNotice: string | null = null;
 
-type AppMode = "solo" | "join" | "online" | "blitz";
+type AppMode = "solo" | "join" | "online" | "blitz" | "rps";
 
 interface OnlineSession {
   code: string;
@@ -123,6 +129,7 @@ function initState(): SessionSnapshot {
 
 let state: SessionSnapshot = initState();
 let blitzState: BlitzState | null = null;
+let rpsState: RpsState | null = null;
 let selectedAlgorithm: PredictorAlgorithm = state.algorithm ?? "ensemble";
 
 function getDailySeed(): string {
@@ -185,6 +192,12 @@ function handleStartPlay(): void {
 function handleStartBlitz(): void {
   mode = "blitz";
   blitzState = createBlitzState(selectedAlgorithm);
+  render();
+}
+
+function handleStartRps(): void {
+  mode = "rps";
+  rpsState = createRpsState();
   render();
 }
 
@@ -384,6 +397,32 @@ function render(): void {
     return;
   }
 
+  if (mode === "rps" && rpsState) {
+    renderRpsScreen(app, rpsState, {
+      onThrow: (move) => {
+        if (!rpsState) return;
+        const next = submitRpsMove(rpsState, move);
+        const last = next.rounds[next.rounds.length - 1];
+        if (next.done) playVictory();
+        else if (last?.outcome === "machine") playHit();
+        else if (last?.outcome === "player") playMiss();
+        else playClick();
+        rpsState = next;
+        render();
+      },
+      onRestart: () => {
+        rpsState = createRpsState();
+        render();
+      },
+      onExit: () => {
+        mode = "solo";
+        rpsState = null;
+        render();
+      },
+    });
+    return;
+  }
+
   if (mode === "blitz" && blitzState) {
     renderBlitzScreen(app, blitzState, {
       onTap: (side) => {
@@ -443,6 +482,7 @@ function render(): void {
     renderStartScreen(app, {
       onPlay: handleStartPlay,
       onStartBlitz: handleStartBlitz,
+      onStartRps: handleStartRps,
       onStartDaily: handleStartDaily,
       selectedAlgorithm,
       onSelectAlgorithm: (algo) => {
@@ -543,6 +583,38 @@ function handleOnlineKeydown(event: KeyboardEvent): boolean {
 
 window.addEventListener("keydown", (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (mode === "rps" && rpsState && !rpsState.done) {
+    const target = event.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT")
+    ) {
+      return;
+    }
+    const key = event.key.toLowerCase();
+    const move =
+      key === "1" || key === "r"
+        ? "rock"
+        : key === "2" || key === "p"
+          ? "paper"
+          : key === "3" || key === "s"
+            ? "scissors"
+            : null;
+    if (move) {
+      event.preventDefault();
+      const next = submitRpsMove(rpsState, move);
+      const last = next.rounds[next.rounds.length - 1];
+      if (next.done) playVictory();
+      else if (last?.outcome === "machine") playHit();
+      else if (last?.outcome === "player") playMiss();
+      else playClick();
+      rpsState = next;
+      render();
+    }
+    return;
+  }
   if (mode === "blitz" && blitzState && !blitzState.done) {
     const target = event.target as HTMLElement | null;
     if (

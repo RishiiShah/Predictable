@@ -114,7 +114,7 @@ export function renderBlitzScreen(
           <p class="category-pill">Pure Binary Prediction</p>
           <h1 class="prompt-text">${
             state.done
-              ? "Run complete — want a rematch?"
+              ? "Run complete. Want a rematch?"
               : `Tap Left or Right (${state.rounds.length + 1}/${state.totalRounds})`
           }</h1>
 

@@ -177,7 +177,7 @@ export function formatShareSummaryText(
   challengeUrl: string,
 ): string {
   return [
-    `How Predictable Are You? — ${report.headline}`,
+    `How Predictable Are You? | ${report.headline}`,
     `Title earned: ${report.title.name}`,
     `Predictability: ${report.predictabilityScore}% (${report.machineScore}/${report.totalScoredRounds})`,
     report.leadObservation,

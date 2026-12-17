@@ -68,6 +68,18 @@ test("plays a 20-round Mind-Read Blitz run", async ({ page }) => {
     await page.locator(".blitz-btn").first().click();
   }
 
-  await expect(page.getByText("Run complete — want a rematch?")).toBeVisible();
+  await expect(page.getByText("Run complete. Want a rematch?")).toBeVisible();
   await expect(page.getByText("20/20")).toBeVisible();
+});
+
+test("plays a 15-round Rock Paper Scissors AI match", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-mode="rps"]').click();
+
+  for (let i = 0; i < 15; i += 1) {
+    await page.locator(".rps-btn").first().click();
+  }
+
+  await expect(page.getByText("Match complete. Want another round?")).toBeVisible();
+  await expect(page.getByText("EXACT READS")).toBeVisible();
 });

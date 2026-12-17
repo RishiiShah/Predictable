@@ -81,7 +81,7 @@ export function selectTitle(
   return {
     id: "under-further-investigation",
     name: "Under Further Investigation",
-    evidence: `Your ${allChoices.length} choices didn't trigger any single habit rule — no single pattern dominated.`,
+    evidence: `Your ${allChoices.length} choices didn't trigger any single habit rule, so no single pattern dominated.`,
   };
 }
 
@@ -174,7 +174,7 @@ function buildLeadObservation(
   }
   if (title.id === "mystery-box") {
     const gambles = countTag(allChoices, "gamble");
-    return `You took the gamble ${gambles} out of 18 times — even when the safe option switched sides.`;
+    return `You took the gamble ${gambles} out of 18 times, even when the safe option switched sides.`;
   }
   if (longestStreak >= 5) {
     return `At one point I strung together ${longestStreak} correct reads in a row.`;
@@ -183,7 +183,7 @@ function buildLeadObservation(
     return "You kept me off balance just enough to take the match.";
   }
   if (winner === "draw") {
-    return "Six each — indistinguishable from a coin flip over twelve rounds.";
+    return "Six each: indistinguishable from a coin flip over twelve rounds.";
   }
   return `I landed ${machineScore} of ${SCORED_COUNT} guesses, which was enough to edge you out.`;
 }
@@ -195,7 +195,7 @@ export function getSelfReportJoke(
   if (!answer) return null;
   if (answer === "yes") {
     if (winner === "player") {
-      return "You said you were trying to fool me — and clearly it worked on the scoreboard.";
+      return "You said you were trying to fool me, and clearly it worked on the scoreboard.";
     }
     if (winner === "draw") {
       return "You said you were trying to fool me, and we still ended in a 6–6 draw.";
@@ -203,7 +203,7 @@ export function getSelfReportJoke(
     return "You said you were trying to fool me, yet I still caught enough habits to win.";
   }
   if (answer === "sometimes") {
-    return "Part habit, part improvisation — that's how you keep a tiny machine guessing.";
+    return "Part habit, part improvisation. That's how you keep a tiny machine guessing.";
   }
   return "Playing completely straight makes this an honest twelve-round duel.";
 }

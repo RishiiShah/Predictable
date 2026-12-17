@@ -332,7 +332,7 @@ function renderReportView(
         : `${oppName} wins.`;
   const lead =
     winner === "draw"
-      ? `${me.name} ${myStats.points} · ${oppStats.points} ${oppName} — evenly matched.`
+      ? `${me.name} ${myStats.points} · ${oppStats.points} ${oppName}. Evenly matched.`
       : winner === seat
         ? `You beat ${oppName} ${myStats.points}–${oppStats.points}.`
         : `${oppName} beat you ${oppStats.points}–${myStats.points}.`;
