@@ -3,6 +3,7 @@ import {
   type OddEvenState,
   getOddEvenScores,
 } from "../../game/oddeven";
+import { ICONS } from "../icons";
 import { renderOpponentSvg } from "../opponent-svg";
 
 export interface OddEvenScreenHandlers {
@@ -62,7 +63,7 @@ export function renderOddEvenScreen(
            </p>
          </div>`
       : `<div class="prediction-seal prediction-seal--locked">
-           <span class="seal-icon" aria-hidden="true">✌️</span>
+           <span class="seal-icon">${ICONS.twoPips}</span>
            <div class="seal-copy">
              <span class="seal-title">1 OR 2 BLUFF · ${state.totalRounds} ROUNDS</span>
              <span class="seal-sub">Pick 1 or 2. If the AI matches your number, it scores!</span>
@@ -119,12 +120,12 @@ export function renderOddEvenScreen(
               : `<div class="choices-grid" role="group" aria-label="Pick 1 or 2">
                    <button type="button" class="choice-card oe-btn" data-pick="1">
                      <span class="choice-hotkey" aria-hidden="true">KEY 1</span>
-                     <span class="rps-emoji" aria-hidden="true">☝️</span>
+                     <span class="mode-icon">${ICONS.onePip}</span>
                      <span class="choice-text">One (1)</span>
                    </button>
                    <button type="button" class="choice-card oe-btn" data-pick="2">
                      <span class="choice-hotkey" aria-hidden="true">KEY 2</span>
-                     <span class="rps-emoji" aria-hidden="true">✌️</span>
+                     <span class="mode-icon">${ICONS.twoPips}</span>
                      <span class="choice-text">Two (2)</span>
                    </button>
                  </div>

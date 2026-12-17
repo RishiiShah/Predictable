@@ -3,6 +3,7 @@ import { ALGORITHM_CATALOG } from "../game/predictor";
 import type { LifetimeStats } from "../game/stats";
 import type { StoryId } from "../game/stories";
 import type { PredictorAlgorithm } from "../game/types";
+import { ICONS } from "./icons";
 
 export interface StartScreenOptions {
   onPlay?: () => void;
@@ -114,12 +115,18 @@ export function renderStartScreen(
          </div>
          <div class="story-grid">
            <button class="story-card story-card--heist" type="button" data-story="heist">
-             <span class="story-badge">Sci-Fi · 10 Chapters</span>
+             <span class="story-card-head">
+               <span class="mode-icon">${ICONS.orbit}</span>
+               <span class="story-badge">Sci-Fi · 10 Chapters</span>
+             </span>
              <span class="story-card-title">Space Heist: Station Nine</span>
              <span class="story-card-sub">Crack an orbital vault while the AI predicts your crew calls.</span>
            </button>
            <button class="story-card story-card--manor" type="button" data-story="manor">
-             <span class="story-badge">Mystery · 10 Chapters</span>
+             <span class="story-card-head">
+               <span class="mode-icon">${ICONS.keyhole}</span>
+               <span class="story-badge">Mystery · 10 Chapters</span>
+             </span>
              <span class="story-card-title">Midnight at Blackwood Manor</span>
              <span class="story-card-sub">Solve a stormy locked-room mystery while the AI reads your instincts.</span>
            </button>
@@ -141,7 +148,7 @@ export function renderStartScreen(
              ${
                options.onStartBlitz
                  ? `<button class="mode-card" type="button" data-mode="blitz">
-                      <span class="mode-icon" aria-hidden="true">⚡</span>
+                      <span class="mode-icon">${ICONS.bolt}</span>
                       <span class="mode-card-title">Mind-Read Blitz</span>
                       <span class="mode-card-sub">20 rapid Left/Right taps</span>
                     </button>`
@@ -150,7 +157,7 @@ export function renderStartScreen(
              ${
                options.onStartRps
                  ? `<button class="mode-card" type="button" data-mode="rps">
-                      <span class="mode-icon" aria-hidden="true">✊</span>
+                      <span class="mode-icon">${ICONS.scissors}</span>
                       <span class="mode-card-title">Rock · Paper · Scissors</span>
                       <span class="mode-card-sub">15-round throw predictor</span>
                     </button>`
@@ -159,7 +166,7 @@ export function renderStartScreen(
              ${
                options.onStartOddEven
                  ? `<button class="mode-card" type="button" data-mode="oddeven">
-                      <span class="mode-icon" aria-hidden="true">✌️</span>
+                      <span class="mode-icon">${ICONS.twoPips}</span>
                       <span class="mode-card-title">1 or 2 Bluff</span>
                       <span class="mode-card-sub">15-round number bluff duel</span>
                     </button>`
@@ -168,7 +175,7 @@ export function renderStartScreen(
              ${
                options.onStartDaily
                  ? `<button class="mode-card" type="button" data-mode="daily">
-                      <span class="mode-icon" aria-hidden="true">📅</span>
+                      <span class="mode-icon">${ICONS.calendar}</span>
                       <span class="mode-card-title">Today's Daily Deck</span>
                       <span class="mode-card-sub">Same 18 prompts for all</span>
                     </button>`
@@ -254,7 +261,7 @@ export function renderStartScreen(
                   <circle cx="145" cy="94" r="4" class="robot-bolt" />
                 </svg>
               </div>
-              ${hasEnhancedModes ? `<span class="monitor-status">AI ONLINE · READY</span>` : ""}
+              ${hasEnhancedModes ? `<span class="monitor-status">READY TO PLAY</span>` : ""}
             </div>
           </div>
 

@@ -1,6 +1,7 @@
 import { type BlitzState, getBlitzScores } from "../../game/blitz";
 import { ALGORITHM_CATALOG } from "../../game/predictor";
 import type { ChoiceSide, PredictorAlgorithm } from "../../game/types";
+import { ICONS } from "../icons";
 import { renderOpponentSvg } from "../opponent-svg";
 
 export interface BlitzScreenHandlers {
@@ -59,7 +60,7 @@ export function renderBlitzScreen(
     : lastRound
       ? `<div class="prediction-seal prediction-seal--opened ${lastRound.hit ? "is-hit" : "is-miss"}">
            <span class="outcome-badge ${lastRound.hit ? "outcome-badge--hit" : "outcome-badge--miss"}">
-             ROUND ${lastRound.roundNumber}: ${lastRound.hit ? "✓ MACHINE HIT" : "★ YOU DODGED"}
+             ROUND ${lastRound.roundNumber}: ${lastRound.hit ? "MACHINE HIT" : "YOU DODGED"}
            </span>
            <p class="reveal-comparison">
              You tapped <strong>${lastRound.chosenSide.toUpperCase()}</strong> · Machine guessed <strong>${lastRound.predictedSide.toUpperCase()}</strong>
@@ -67,7 +68,7 @@ export function renderBlitzScreen(
            </p>
          </div>`
       : `<div class="prediction-seal prediction-seal--locked">
-           <span class="seal-icon" aria-hidden="true">⚡</span>
+           <span class="seal-icon">${ICONS.bolt}</span>
            <div class="seal-copy">
              <span class="seal-title">SHANNON MIND-READ · ${state.totalRounds} TAPS</span>
              <span class="seal-sub">Prediction #1 is sealed. Try to outsmart the pattern hunter!</span>

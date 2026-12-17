@@ -8,6 +8,7 @@ import {
 } from "../../game/duel";
 import type { ChoiceSide } from "../../game/types";
 import type { RoomConnectionStatus } from "../../net/room-client";
+import { ICONS } from "../icons";
 
 export interface JoinRoomHandlers {
   onJoin: (name: string) => void;
@@ -534,7 +535,7 @@ function renderRoundView(
     if (role === "chooser") {
       envelopeHtml = `
         <div class="prediction-seal prediction-seal--locked">
-          <span class="seal-icon" aria-hidden="true">✉</span>
+          <span class="seal-icon">${ICONS.envelope}</span>
           <div class="seal-copy">
             <span class="seal-title">GUESS SEALED · YOUR TURN</span>
             <span class="seal-sub">${escapeHtml(oppName)} locked a guess. Pick what you'd really choose.</span>
@@ -552,7 +553,7 @@ function renderRoundView(
             : null;
       envelopeHtml = `
         <div class="prediction-seal prediction-seal--locked">
-          <span class="seal-icon" aria-hidden="true">✉</span>
+          <span class="seal-icon">${ICONS.envelope}</span>
           <div class="seal-copy">
             <span class="seal-title">GUESS SEALED</span>
             <span class="seal-sub">You locked <strong>${escapeHtml(guessedOption?.text ?? "")}</strong>. Waiting for ${escapeHtml(oppName)} to choose.</span>
@@ -577,7 +578,7 @@ function renderRoundView(
     envelopeHtml = `
       <div class="prediction-seal prediction-seal--opened ${hit ? "is-hit" : "is-miss"}">
         <span class="outcome-badge ${hit ? "outcome-badge--hit" : "outcome-badge--miss"}">
-          ${hit ? "✓ READ" : "★ DODGED"} · +1 ${escapeHtml(scoredLabel)}
+          ${hit ? "READ" : "DODGED"} · +1 ${escapeHtml(scoredLabel)}
         </span>
         <p class="reveal-comparison">
           ${escapeHtml(chooserName)} picked <strong>${escapeHtml(chosenOption.text)}</strong>.

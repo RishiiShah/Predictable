@@ -91,7 +91,7 @@ export function renderReportScreen(
         <li class="history-item ${round.hit ? "is-hit" : "is-miss"}">
           <div class="history-head">
             <span class="history-round">Round ${round.roundNumber} · ${escapeHtml(round.dealt.question.category)}</span>
-            <span class="history-badge">${round.hit ? "✓ Hit" : "★ Miss"}</span>
+            <span class="history-badge">${round.hit ? "Hit" : "Miss"}</span>
           </div>
           <p class="history-prompt">${escapeHtml(round.dealt.question.prompt)}</p>
           <p class="history-picks">You: <strong>${escapeHtml(chosen)}</strong> · Machine: <strong>${escapeHtml(guessed)}</strong></p>

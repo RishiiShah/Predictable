@@ -7,6 +7,7 @@ import {
 } from "../../game/engine";
 import { ALGORITHM_CATALOG } from "../../game/predictor";
 import type { ChoiceSide, SessionSnapshot } from "../../game/types";
+import { ICONS } from "../icons";
 import { renderOpponentSvg } from "../opponent-svg";
 
 export interface PlayScreenHandlers {
@@ -122,7 +123,7 @@ export function renderPlayScreen(
   } else if (isFaceoff && currentRound) {
     envelopeHtml = `
       <div class="prediction-seal prediction-seal--locked" aria-label="Sealed prediction">
-        <span class="seal-icon" aria-hidden="true">✉</span>
+        <span class="seal-icon">${ICONS.envelope}</span>
         <div class="seal-copy">
           <span class="seal-title">SEALED PREDICTION · ROUND ${currentRound.roundNumber}</span>
           <span class="seal-sub">Locked in before your pick. Choose either side.</span>
@@ -142,8 +143,8 @@ export function renderPlayScreen(
     const { machine, player } = getScores(snapshot);
     const reactionLine = getRevealReactionLine(currentRound, snapshot);
     const outcomeBadge = currentRound.hit
-      ? `<span class="outcome-badge outcome-badge--hit">✓ MACHINE HIT (+1 MACHINE)</span>`
-      : `<span class="outcome-badge outcome-badge--miss">★ MACHINE MISSED (+1 YOU)</span>`;
+      ? `<span class="outcome-badge outcome-badge--hit">MACHINE HIT (+1 MACHINE)</span>`
+      : `<span class="outcome-badge outcome-badge--miss">MACHINE MISSED (+1 YOU)</span>`;
 
     envelopeHtml = `
       <div class="prediction-seal prediction-seal--opened ${currentRound.hit ? "is-hit" : "is-miss"}">

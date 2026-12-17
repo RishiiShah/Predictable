@@ -1,4 +1,5 @@
 import { type RpsMove, type RpsState, getRpsScores } from "../../game/rps";
+import { ICONS } from "../icons";
 import { renderOpponentSvg } from "../opponent-svg";
 
 export interface RpsScreenHandlers {
@@ -6,12 +7,6 @@ export interface RpsScreenHandlers {
   onRestart: () => void;
   onExit: () => void;
 }
-
-const MOVE_EMOJI: Record<RpsMove, string> = {
-  rock: "🪨",
-  paper: "📄",
-  scissors: "✂️",
-};
 
 const MOVE_LABEL: Record<RpsMove, string> = {
   rock: "Rock",
@@ -73,11 +68,11 @@ export function renderRpsScreen(
              }
            </span>
            <p class="reveal-comparison">
-             You threw <strong>${MOVE_EMOJI[lastRound.playerMove]} ${MOVE_LABEL[lastRound.playerMove]}</strong> · Machine threw <strong>${MOVE_EMOJI[lastRound.machineMove]} ${MOVE_LABEL[lastRound.machineMove]}</strong>. Next counter is locked!
+             You threw <strong>${MOVE_LABEL[lastRound.playerMove]}</strong> · Machine threw <strong>${MOVE_LABEL[lastRound.machineMove]}</strong>. Next counter is locked!
            </p>
          </div>`
       : `<div class="prediction-seal prediction-seal--locked">
-           <span class="seal-icon" aria-hidden="true">✊</span>
+           <span class="seal-icon">${ICONS.scissors}</span>
            <div class="seal-copy">
              <span class="seal-title">ROCK · PAPER · SCISSORS AI · ${state.totalRounds} ROUNDS</span>
              <span class="seal-sub">The AI predicts your throw and locks in its counter before you tap.</span>
@@ -134,17 +129,17 @@ export function renderRpsScreen(
               : `<div class="rps-grid" role="group" aria-label="Rock Paper Scissors choices">
                    <button type="button" class="choice-card rps-btn" data-move="rock">
                      <span class="choice-hotkey" aria-hidden="true">1 · R</span>
-                     <span class="rps-emoji" aria-hidden="true">🪨</span>
+                     <span class="mode-icon">${ICONS.rock}</span>
                      <span class="choice-text">Rock</span>
                    </button>
                    <button type="button" class="choice-card rps-btn" data-move="paper">
                      <span class="choice-hotkey" aria-hidden="true">2 · P</span>
-                     <span class="rps-emoji" aria-hidden="true">📄</span>
+                     <span class="mode-icon">${ICONS.paper}</span>
                      <span class="choice-text">Paper</span>
                    </button>
                    <button type="button" class="choice-card rps-btn" data-move="scissors">
                      <span class="choice-hotkey" aria-hidden="true">3 · S</span>
-                     <span class="rps-emoji" aria-hidden="true">✂️</span>
+                     <span class="mode-icon">${ICONS.scissors}</span>
                      <span class="choice-text">Scissors</span>
                    </button>
                  </div>

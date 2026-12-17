@@ -4,6 +4,7 @@ import {
   getStoryScores,
 } from "../../game/stories";
 import type { ChoiceSide } from "../../game/types";
+import { ICONS } from "../icons";
 import { renderOpponentSvg } from "../opponent-svg";
 
 export interface StoryScreenHandlers {
@@ -58,7 +59,7 @@ export function renderStoryScreen(
          <p class="reveal-comparison">${escapeHtml(lastRecord.outcomeLine)}</p>
        </div>`
     : `<div class="prediction-seal prediction-seal--locked">
-         <span class="seal-icon" aria-hidden="true">📖</span>
+         <span class="seal-icon">${ICONS.book}</span>
          <div class="seal-copy">
            <span class="seal-title">${escapeHtml(campaign.title.toUpperCase())}</span>
            <span class="seal-sub">The AI seals a prediction before each story choice.</span>
