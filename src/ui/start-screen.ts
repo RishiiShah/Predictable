@@ -248,7 +248,7 @@ export function renderStartScreen(
           <div class="intro-bot-col">
             <div class="${hasEnhancedModes ? "bot-monitor" : ""}">
               <div class="opponent" aria-hidden="true">
-                <svg viewBox="0 0 176 142" role="presentation">
+                <svg viewBox="0 0 176 142" width="176" height="142" role="presentation">
                   <path d="M88 4v16" class="antenna" />
                   <circle cx="88" cy="8" r="5" class="antenna-light" />
                   <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
