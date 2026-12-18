@@ -245,28 +245,50 @@ select:focus-visible {
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: center;
-  padding: 12px 0 32px;
+  padding: 16px 0 36px;
   border-bottom: 1px solid var(--line);
 }
 
-.intro-bot-col {
-  display: flex;
-  justify-content: center;
-}
-
-.bot-monitor {
+.hero-bot-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  padding: 32px 24px;
+  border-radius: 20px;
+  background: var(--cobalt);
+  color: #ffffff;
 }
 
-.monitor-status {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
+.hero-bot-stage .robot-head,
+.hero-bot-stage .robot-ear {
+  fill: #ffffff;
+}
+
+.hero-bot-stage .antenna {
+  stroke: #ffffff;
+}
+
+.hero-bot-stage .robot-eye {
+  fill: var(--cobalt);
+}
+
+.hero-bot-stage .robot-mouth {
+  stroke: var(--cobalt);
+}
+
+.hero-bot-stage .robot-bolt {
+  fill: #c7d4ff;
+}
+
+.hero-bot-quote {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: #dbe4ff;
+  letter-spacing: -0.01em;
 }
 
 .intro-copy-col {
@@ -303,8 +325,7 @@ h1 {
 
 /* ---------- Difficulty Control ---------- */
 .difficulty-settings {
-  width: min(100%, 460px);
-  margin-bottom: 18px;
+  margin-bottom: 0;
 }
 
 .difficulty-settings summary {
@@ -537,20 +558,80 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  gap: 8px;
+  padding: 20px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   cursor: pointer;
   text-align: left;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: transform 140ms ease, border-color 140ms ease;
 }
 
-.story-card:hover,
 .mode-card:hover {
+  transform: translateY(-2px);
   border-color: var(--ink);
-  background: #fcfbf8;
+}
+
+.tile--ink {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.tile--ink .mode-icon,
+.tile--ink .mode-card-title {
+  color: #ffffff;
+}
+
+.tile--ink .story-badge,
+.tile--ink .mode-card-sub {
+  color: #b7bcc9;
+}
+
+.tile--cobalt {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.tile--cobalt .mode-icon,
+.tile--cobalt .mode-card-title {
+  color: #ffffff;
+}
+
+.tile--cobalt .story-badge,
+.tile--cobalt .mode-card-sub {
+  color: #d6e0ff;
+}
+
+.tile--ochre {
+  background: #f6dc7a;
+}
+
+.tile--coral {
+  background: #f5b3a8;
+}
+
+.tile--sage {
+  background: #c7e6cf;
+}
+
+.tile--lavender {
+  background: #ddd6f6;
+}
+
+.tile--ochre .mode-icon,
+.tile--coral .mode-icon,
+.tile--sage .mode-icon,
+.tile--lavender .mode-icon,
+.tile--ochre .story-badge,
+.tile--coral .story-badge,
+.tile--sage .story-badge,
+.tile--lavender .story-badge,
+.tile--ochre .mode-card-sub,
+.tile--coral .mode-card-sub,
+.tile--sage .mode-card-sub,
+.tile--lavender .mode-card-sub {
+  color: #2c2f36;
 }
 
 .story-card-head {
@@ -1490,8 +1571,8 @@ h1 {
 /* ---------- Responsive Breakpoints ---------- */
 @media (min-width: 900px) {
   .arcade-hero-panel {
-    grid-template-columns: 240px 1fr;
-    gap: 44px;
+    grid-template-columns: 1fr 300px;
+    gap: 48px;
   }
 
   .intro--wide .intro-copy-col {

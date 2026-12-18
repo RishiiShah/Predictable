@@ -119,7 +119,7 @@ export function renderStartScreen(
          <div class="catalog-grid">
            ${
              options.onStartStory
-               ? `<button class="mode-card story-card" type="button" data-story="heist">
+               ? `<button class="mode-card tile--ink" type="button" data-story="heist">
                     <span class="story-card-head">
                       <span class="mode-icon">${ICONS.orbit}</span>
                       <span class="story-badge">Story · 10 ch</span>
@@ -127,7 +127,7 @@ export function renderStartScreen(
                     <span class="mode-card-title">Space Heist</span>
                     <span class="mode-card-sub">Crack an orbital vault while the AI reads your calls.</span>
                   </button>
-                  <button class="mode-card story-card" type="button" data-story="manor">
+                  <button class="mode-card tile--ochre" type="button" data-story="manor">
                     <span class="story-card-head">
                       <span class="mode-icon">${ICONS.keyhole}</span>
                       <span class="story-badge">Story · 10 ch</span>
@@ -139,7 +139,7 @@ export function renderStartScreen(
            }
            ${
              options.onStartBlitz
-               ? `<button class="mode-card" type="button" data-mode="blitz">
+               ? `<button class="mode-card tile--cobalt" type="button" data-mode="blitz">
                     <span class="story-card-head">
                       <span class="mode-icon">${ICONS.bolt}</span>
                       <span class="story-badge">20 taps</span>
@@ -151,7 +151,7 @@ export function renderStartScreen(
            }
            ${
              options.onStartRps
-               ? `<button class="mode-card" type="button" data-mode="rps">
+               ? `<button class="mode-card tile--coral" type="button" data-mode="rps">
                     <span class="story-card-head">
                       <span class="mode-icon">${ICONS.scissors}</span>
                       <span class="story-badge">15 rounds</span>
@@ -163,7 +163,7 @@ export function renderStartScreen(
            }
            ${
              options.onStartOddEven
-               ? `<button class="mode-card" type="button" data-mode="oddeven">
+               ? `<button class="mode-card tile--sage" type="button" data-mode="oddeven">
                     <span class="story-card-head">
                       <span class="mode-icon">${ICONS.twoPips}</span>
                       <span class="story-badge">15 rounds</span>
@@ -175,7 +175,7 @@ export function renderStartScreen(
            }
            ${
              options.onStartDaily
-               ? `<button class="mode-card" type="button" data-mode="daily">
+               ? `<button class="mode-card tile--lavender" type="button" data-mode="daily">
                     <span class="story-card-head">
                       <span class="mode-icon">${ICONS.calendar}</span>
                       <span class="story-badge">18 rounds</span>
@@ -249,23 +249,6 @@ export function renderStartScreen(
         ${challengeBanner}
 
         <div class="${hasEnhancedModes ? "arcade-hero-panel" : "intro-hero-grid"}">
-          <div class="intro-bot-col">
-            <div class="opponent" aria-hidden="true">
-              <svg viewBox="0 0 176 142" role="presentation">
-                <path d="M88 4v16" class="antenna" />
-                <circle cx="88" cy="8" r="5" class="antenna-light" />
-                <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
-                <rect x="2" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
-                <rect x="161" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
-                <ellipse cx="60" cy="69" rx="10" ry="13" class="robot-eye" />
-                <ellipse cx="116" cy="69" rx="10" ry="13" class="robot-eye" />
-                <path d="M68 101q20 16 40 0" class="robot-mouth" />
-                <circle cx="31" cy="94" r="4" class="robot-bolt" />
-                <circle cx="145" cy="94" r="4" class="robot-bolt" />
-              </svg>
-            </div>
-          </div>
-
           <div class="intro-copy-col">
             <p class="eyebrow">6 warm-up picks · 12 face-offs</p>
             <h1 id="page-title">How predictable are you?</h1>
@@ -274,11 +257,30 @@ export function renderStartScreen(
               or if you can outsmart it.
             </p>
 
-            ${algoSelectorHtml}
-
             <div class="primary-cta-row">
               <button class="play-button" type="button">Play</button>
-              ${statsHtml}
+              ${algoSelectorHtml}
+            </div>
+            ${statsHtml}
+          </div>
+
+          <div class="intro-bot-col">
+            <div class="${hasEnhancedModes ? "hero-bot-stage" : ""}">
+              <div class="opponent" aria-hidden="true">
+                <svg viewBox="0 0 176 142" role="presentation">
+                  <path d="M88 4v16" class="antenna" />
+                  <circle cx="88" cy="8" r="5" class="antenna-light" />
+                  <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
+                  <rect x="2" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
+                  <rect x="161" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
+                  <ellipse cx="60" cy="69" rx="10" ry="13" class="robot-eye" />
+                  <ellipse cx="116" cy="69" rx="10" ry="13" class="robot-eye" />
+                  <path d="M68 101q20 16 40 0" class="robot-mouth" />
+                  <circle cx="31" cy="94" r="4" class="robot-bolt" />
+                  <circle cx="145" cy="94" r="4" class="robot-bolt" />
+                </svg>
+              </div>
+              ${hasEnhancedModes ? `<p class="hero-bot-quote">“I'm already guessing.”</p>` : ""}
             </div>
           </div>
         </div>
@@ -305,7 +307,7 @@ export function renderStartScreen(
       ?.addEventListener("click", options.onPlay);
   }
   if (options.onStartStory) {
-    root.querySelectorAll<HTMLButtonElement>(".story-card").forEach((btn) => {
+    root.querySelectorAll<HTMLButtonElement>("[data-story]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.story as StoryId | undefined;
         if (id) options.onStartStory?.(id);
