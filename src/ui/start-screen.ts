@@ -70,33 +70,16 @@ export function renderStartScreen(
     ALGORITHM_CATALOG.find((a) => a.id === selectedAlgo) ??
     ALGORITHM_CATALOG[3]!;
 
-  const primaryAlgos = ALGORITHM_CATALOG.slice(0, 4);
-  const classicAlgos = ALGORITHM_CATALOG.slice(4);
-  const renderAlgoPill = (a: (typeof ALGORITHM_CATALOG)[number]) =>
-    `<button
-       type="button"
-       class="difficulty-pill ${a.id === selectedAlgo ? "is-active" : ""}"
-       data-algo="${a.id}"
-       aria-pressed="${a.id === selectedAlgo}"
-     >${escapeHtml(a.name)}</button>`;
-
   const algoSelectorHtml = options.onSelectAlgorithm
-    ? `<details class="difficulty-settings" ${options.difficultyOpen ? "open" : ""}>
-         <summary>Difficulty: <strong>${escapeHtml(activeAlgoMeta.name)}</strong></summary>
-         <div class="difficulty-box" role="group" aria-label="Difficulty level">
-           <div class="difficulty-pills">
-             ${primaryAlgos.map(renderAlgoPill).join("")}
-           </div>
-           ${
-             classicAlgos.length > 0
-               ? `<div class="difficulty-pills difficulty-pills--three">
-                    ${classicAlgos.map(renderAlgoPill).join("")}
-                  </div>`
-               : ""
-           }
-           <p class="difficulty-caption">${escapeHtml(activeAlgoMeta.tagline)}</p>
-         </div>
-       </details>`
+    ? `<div class="difficulty-select-wrap">
+         <label class="difficulty-label" for="start-difficulty-select">Difficulty</label>
+         <select id="start-difficulty-select" class="difficulty-select">
+           ${ALGORITHM_CATALOG.map(
+             (a) =>
+               `<option value="${a.id}" ${a.id === selectedAlgo ? "selected" : ""}>${escapeHtml(a.name)} · ${escapeHtml(a.tagline)}</option>`,
+           ).join("")}
+         </select>
+       </div>`
     : "";
 
   const statsHtml =
@@ -270,29 +253,31 @@ export function renderStartScreen(
 
             <div class="primary-cta-row">
               <button class="play-button" type="button">Play</button>
+              ${algoSelectorHtml}
             </div>
-            ${algoSelectorHtml}
             ${statsHtml}
           </div>
 
-          <div class="intro-bot-col">
-            <div class="${hasEnhancedModes ? "hero-bot-well" : ""}">
-              <div class="opponent" aria-hidden="true">
-                <svg viewBox="0 0 176 142" role="presentation">
-                  <path d="M88 4v16" class="antenna" />
-                  <circle cx="88" cy="8" r="5" class="antenna-light" />
-                  <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
-                  <rect x="2" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
-                  <rect x="161" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
-                  <ellipse cx="60" cy="69" rx="10" ry="13" class="robot-eye" />
-                  <ellipse cx="116" cy="69" rx="10" ry="13" class="robot-eye" />
-                  <path d="M68 101q20 16 40 0" class="robot-mouth" />
-                  <circle cx="31" cy="94" r="4" class="robot-bolt" />
-                  <circle cx="145" cy="94" r="4" class="robot-bolt" />
-                </svg>
-              </div>
-            </div>
-          </div>
+          ${
+            !hasEnhancedModes
+              ? `<div class="intro-bot-col">
+                   <div class="opponent" aria-hidden="true">
+                     <svg viewBox="0 0 176 142" role="presentation">
+                       <path d="M88 4v16" class="antenna" />
+                       <circle cx="88" cy="8" r="5" class="antenna-light" />
+                       <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
+                       <rect x="2" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
+                       <rect x="161" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
+                       <ellipse cx="60" cy="69" rx="10" ry="13" class="robot-eye" />
+                       <ellipse cx="116" cy="69" rx="10" ry="13" class="robot-eye" />
+                       <path d="M68 101q20 16 40 0" class="robot-mouth" />
+                       <circle cx="31" cy="94" r="4" class="robot-bolt" />
+                       <circle cx="145" cy="94" r="4" class="robot-bolt" />
+                     </svg>
+                   </div>
+                 </div>`
+              : ""
+          }
         </div>
 
         ${unifiedCatalogHtml}
@@ -345,16 +330,13 @@ export function renderStartScreen(
       ?.addEventListener("click", options.onStartDaily);
   }
   if (options.onSelectAlgorithm) {
-    const detailsEl = root.querySelector<HTMLDetailsElement>(".difficulty-settings");
-    detailsEl?.addEventListener("toggle", () => {
-      options.onToggleDifficulty?.(detailsEl.open);
-    });
-    root.querySelectorAll<HTMLButtonElement>(".difficulty-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const val = btn.dataset.algo as PredictorAlgorithm | undefined;
-        if (val) options.onSelectAlgorithm?.(val);
+    root
+      .querySelector<HTMLSelectElement>("#start-difficulty-select")
+      ?.addEventListener("change", (e) => {
+        const val = (e.currentTarget as HTMLSelectElement)
+          .value as PredictorAlgorithm;
+        options.onSelectAlgorithm?.(val);
       });
-    });
   }
   if (options.onToggleSound) {
     root

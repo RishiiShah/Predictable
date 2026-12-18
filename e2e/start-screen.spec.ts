@@ -26,10 +26,8 @@ test("lets players change the machine style without crowding the start screen", 
 }) => {
   await page.goto("/");
 
-  const settings = page.locator(".difficulty-settings");
-  await expect(settings).not.toHaveAttribute("open", "");
-  await settings.locator("summary").click();
-  await page.getByRole("button", { name: "Medium", exact: true }).click();
-
-  await expect(settings.locator("summary")).toContainText("Medium");
+  const select = page.locator("#start-difficulty-select");
+  await expect(select).toBeVisible();
+  await select.selectOption("shannon");
+  await expect(select).toHaveValue("shannon");
 });

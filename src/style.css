@@ -333,89 +333,41 @@ h1 {
   line-height: 1.55;
 }
 
-/* ---------- Difficulty Control (Neomorphic Track) ---------- */
-.difficulty-settings {
-  margin-top: 14px;
-  width: min(100%, 440px);
-}
-
-.difficulty-settings summary {
+/* ---------- Difficulty Dropdown ---------- */
+.difficulty-select-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 10px 18px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--neo-raised-sm);
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  cursor: pointer;
-  list-style: none;
-  transition: transform 120ms ease, box-shadow 120ms ease;
-}
-
-.difficulty-settings summary:hover {
-  transform: translateY(-1px);
-}
-
-.difficulty-settings summary::-webkit-details-marker {
-  display: none;
-}
-
-.difficulty-settings[open] summary {
-  margin-bottom: 12px;
-  box-shadow: var(--neo-inset);
-}
-
-.difficulty-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: min(100%, 440px);
-}
-
-.difficulty-pills {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 14px;
   border-radius: var(--radius-md);
   background: var(--surface-alt);
   box-shadow: var(--neo-inset);
+  max-width: 100%;
 }
 
-.difficulty-pills--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.difficulty-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
 }
 
-.difficulty-pill {
+.difficulty-select {
   min-height: 38px;
-  padding: 6px 8px;
+  padding: 6px 10px;
   border: 0;
   border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 0.84rem;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
-}
-
-.difficulty-pill:hover {
-  color: var(--ink);
-}
-
-.difficulty-pill.is-active {
   background: var(--surface);
-  color: var(--ink);
   box-shadow: var(--neo-raised-sm);
-}
-
-.difficulty-caption {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 650;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
 }
 
 /* ---------- Neomorphic Buttons ---------- */
@@ -1578,8 +1530,8 @@ h1 {
 /* ---------- Responsive Breakpoints ---------- */
 @media (min-width: 900px) {
   .arcade-hero-panel {
-    grid-template-columns: 1.25fr 380px;
-    gap: 52px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .intro--wide .intro-copy-col {
