@@ -33,7 +33,7 @@ export const STORY_CAMPAIGNS: Record<StoryId, StoryCampaign> = {
   heist: {
     id: "heist",
     title: "Space Heist: Station Nine",
-    subtitle: "Crack an orbital vault while the AI predicts your crew calls.",
+    subtitle: "Crack an orbital vault while the machine predicts your crew calls.",
     badge: "Sci-Fi Story · 10 Chapters",
     chapters: [
       {
@@ -121,7 +121,7 @@ export const STORY_CAMPAIGNS: Record<StoryId, StoryCampaign> = {
   manor: {
     id: "manor",
     title: "Midnight at Blackwood Manor",
-    subtitle: "Solve a stormy locked-room mystery while the AI reads your instincts.",
+    subtitle: "Solve a stormy locked-room mystery while the machine reads your instincts.",
     badge: "Mystery Story · 10 Chapters",
     chapters: [
       {

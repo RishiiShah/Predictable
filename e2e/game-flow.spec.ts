@@ -72,7 +72,7 @@ test("plays a 20-round Mind-Read Blitz run", async ({ page }) => {
   await expect(page.getByText("20/20")).toBeVisible();
 });
 
-test("plays a 15-round Rock Paper Scissors AI match", async ({ page }) => {
+test("plays a 15-round Rock Paper Scissors match", async ({ page }) => {
   await page.goto("/");
   await page.locator('[data-mode="rps"]').click();
 

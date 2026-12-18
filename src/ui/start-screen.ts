@@ -140,7 +140,7 @@ export function renderStartScreen(
                       <span class="story-badge">Story · 10 ch</span>
                     </span>
                     <span class="mode-card-title">Space Heist</span>
-                    <span class="mode-card-sub">Crack an orbital vault while the AI reads your calls.</span>
+                    <span class="mode-card-sub">Crack an orbital vault while the machine reads your calls.</span>
                   </button>
                   <button class="mode-card" type="button" data-story="manor">
                     <span class="story-card-head">
@@ -148,7 +148,7 @@ export function renderStartScreen(
                       <span class="story-badge">Story · 10 ch</span>
                     </span>
                     <span class="mode-card-title">Blackwood Manor</span>
-                    <span class="mode-card-sub">Solve a stormy mystery while the AI predicts your instincts.</span>
+                    <span class="mode-card-sub">Solve a stormy mystery while the machine predicts your instincts.</span>
                   </button>`
                : ""
            }
@@ -184,7 +184,7 @@ export function renderStartScreen(
                       <span class="story-badge">15 rounds</span>
                     </span>
                     <span class="mode-card-title">1 or 2 Bluff</span>
-                    <span class="mode-card-sub">Number-matching bluff duel against the AI.</span>
+                    <span class="mode-card-sub">Number-matching bluff duel against the machine.</span>
                   </button>`
                : ""
            }

@@ -65,7 +65,7 @@ export function renderOddEvenScreen(
            <span class="seal-icon">${ICONS.twoPips}</span>
            <div class="seal-copy">
              <span class="seal-title">1 OR 2 BLUFF · ${state.totalRounds} ROUNDS</span>
-             <span class="seal-sub">Pick 1 or 2. If the AI matches your number, it scores!</span>
+             <span class="seal-sub">Pick 1 or 2. If the machine matches your number, it scores!</span>
            </div>
          </div>`;
 

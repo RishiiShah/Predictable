@@ -236,7 +236,7 @@ describe("Prediction model & game engine", () => {
     expect(scores.machine).toBeGreaterThan(10);
   });
 
-  it("runs 15-round Rock Paper Scissors AI and catches repeating throws", () => {
+  it("runs 15-round Rock Paper Scissors and catches repeating throws", () => {
     let rps = createRpsState("rps-seed");
     for (let i = 0; i < RPS_TOTAL_ROUNDS; i += 1) {
       rps = submitRpsMove(rps, "rock");

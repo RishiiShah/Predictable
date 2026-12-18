@@ -73,8 +73,8 @@ export function renderRpsScreen(
       : `<div class="prediction-seal prediction-seal--locked">
            <span class="seal-icon">${ICONS.scissors}</span>
            <div class="seal-copy">
-             <span class="seal-title">ROCK · PAPER · SCISSORS AI · ${state.totalRounds} ROUNDS</span>
-             <span class="seal-sub">The AI predicts your throw and locks in its counter before you tap.</span>
+             <span class="seal-title">ROCK · PAPER · SCISSORS · ${state.totalRounds} ROUNDS</span>
+             <span class="seal-sub">The machine predicts your throw and locks in its counter before you tap.</span>
            </div>
          </div>`;
 
@@ -87,7 +87,7 @@ export function renderRpsScreen(
         </div>
 
         <div class="machine-booth">
-          <span class="algo-chip">3-Choice Markov AI</span>
+          <span class="algo-chip">3-Choice Markov</span>
         </div>
 
         <header class="arcade-header" aria-label="RPS Scoreboard">

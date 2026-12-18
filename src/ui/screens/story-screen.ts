@@ -46,14 +46,14 @@ export function renderStoryScreen(
     const r = state.history[i];
     if (!r) return `<span class="pip pip--upcoming">·</span>`;
     return r.hit
-      ? `<span class="pip pip--hit" title="Chapter ${i + 1}: AI predicted you">●</span>`
-      : `<span class="pip pip--miss" title="Chapter ${i + 1}: You surprised the AI">○</span>`;
+      ? `<span class="pip pip--hit" title="Chapter ${i + 1}: Machine predicted you">●</span>`
+      : `<span class="pip pip--miss" title="Chapter ${i + 1}: You surprised the machine">○</span>`;
   }).join("");
 
   const lastLogHtml = lastRecord
     ? `<div class="prediction-seal prediction-seal--opened ${lastRecord.hit ? "is-hit" : "is-miss"}">
          <span class="outcome-badge ${lastRecord.hit ? "outcome-badge--hit" : "outcome-badge--miss"}">
-           CH. ${state.history.length} (${escapeHtml(lastRecord.chapter.chapterTitle)}): ${lastRecord.hit ? "AI PREDICTED YOU" : "YOU SURPRISED THE AI"}
+           CH. ${state.history.length} (${escapeHtml(lastRecord.chapter.chapterTitle)}): ${lastRecord.hit ? "MACHINE PREDICTED YOU" : "YOU SURPRISED IT"}
          </span>
          <p class="reveal-comparison">${escapeHtml(lastRecord.outcomeLine)}</p>
        </div>`
@@ -61,7 +61,7 @@ export function renderStoryScreen(
          <span class="seal-icon">${ICONS.book}</span>
          <div class="seal-copy">
            <span class="seal-title">${escapeHtml(campaign.title.toUpperCase())}</span>
-           <span class="seal-sub">The AI seals a prediction before each story choice.</span>
+           <span class="seal-sub">The machine seals a prediction before each story choice.</span>
          </div>
        </div>`;
 
@@ -92,7 +92,7 @@ export function renderStoryScreen(
               <div class="round-pips">${pips}</div>
             </div>
             <div class="score-cell score-cell--machine">
-              <span class="score-label">AI READS</span>
+              <span class="score-label">MACHINE</span>
               <span class="score-value">${machine}</span>
             </div>
           </div>
@@ -108,9 +108,9 @@ export function renderStoryScreen(
                  <p class="category-pill">Epilogue</p>
                  <h1 class="prompt-text">${
                    machine > player
-                     ? `The AI read ${machine}/${total} (${pct}%) of your story instincts.`
+                     ? `The machine read ${machine}/${total} (${pct}%) of your story instincts.`
                      : player > machine
-                       ? `You outmaneuvered the AI ${player} to ${machine} (${pct}% predictable).`
+                       ? `You outmaneuvered the machine ${player} to ${machine} (${pct}% predictable).`
                        : `Dead even: ${machine} reads, ${player} surprises.`
                  }</h1>
                  <div class="rematch-actions">
