@@ -22,21 +22,21 @@
   --radius-lg: 22px;
 
   --neo-shadow-light: rgba(255, 255, 255, 0.85);
-  --neo-shadow-dark: rgba(166, 158, 143, 0.6);
+  --neo-shadow-dark: rgba(166, 158, 143, 0.55);
   --neo-raised:
-    7px 7px 16px var(--neo-shadow-dark),
-    -7px -7px 16px var(--neo-shadow-light),
+    4px 4px 10px var(--neo-shadow-dark),
+    -4px -4px 10px var(--neo-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --neo-raised-sm:
-    4px 4px 9px var(--neo-shadow-dark),
-    -4px -4px 9px var(--neo-shadow-light),
+    3px 3px 6px var(--neo-shadow-dark),
+    -3px -3px 6px var(--neo-shadow-light),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --neo-inset:
-    inset 5px 5px 12px rgba(164, 156, 141, 0.58),
-    inset -5px -5px 12px rgba(255, 255, 255, 0.88);
+    inset 3px 3px 7px rgba(164, 156, 141, 0.55),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.85);
   --neo-concave:
-    inset 6px 6px 14px rgba(164, 156, 141, 0.5),
-    inset -6px -6px 14px rgba(255, 255, 255, 0.82),
+    inset 4px 4px 9px rgba(164, 156, 141, 0.48),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.8),
     1px 1px 0 rgba(255, 255, 255, 0.55);
 
   color: var(--ink);
@@ -104,7 +104,6 @@ select:focus-visible {
   display: block;
   width: 100%;
   overflow: visible;
-  filter: drop-shadow(0 8px 14px rgba(18, 28, 64, 0.22));
 }
 
 .antenna {
@@ -592,7 +591,7 @@ h1 {
   box-shadow: var(--neo-concave);
   cursor: pointer;
   text-align: left;
-  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  transition: transform 120ms ease, background-color 120ms ease;
 }
 
 .mode-card:hover {
@@ -1654,8 +1653,8 @@ h1 {
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
-  will-change: transform, opacity;
-  transition: opacity 150ms ease;
+  will-change: transform;
+  transition: opacity 120ms ease;
 }
 
 .custom-cursor-dot {
@@ -1664,12 +1663,6 @@ h1 {
   margin: -4px 0 0 -4px;
   border-radius: 999px;
   background: var(--cobalt);
-  transition:
-    opacity 150ms ease,
-    width 140ms ease,
-    height 140ms ease,
-    margin 140ms ease,
-    background-color 140ms ease;
 }
 
 .custom-cursor-ring {
@@ -1679,12 +1672,9 @@ h1 {
   border-radius: 999px;
   border: 1.5px solid rgba(45, 78, 216, 0.55);
   transition:
-    opacity 150ms ease,
-    width 160ms ease,
-    height 160ms ease,
-    margin 160ms ease,
-    border-color 160ms ease,
-    background-color 160ms ease;
+    opacity 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
 }
 
 .custom-cursor-dot.is-visible,
@@ -1693,23 +1683,8 @@ h1 {
 }
 
 .custom-cursor-ring.is-hover {
-  width: 42px;
-  height: 42px;
-  margin: -21px 0 0 -21px;
   border-color: var(--cobalt);
   background: rgba(45, 78, 216, 0.08);
-}
-
-.custom-cursor-dot.is-hover {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-}
-
-.custom-cursor-ring.is-down {
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

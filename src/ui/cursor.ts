@@ -23,16 +23,37 @@ export function initCustomCursor(): void {
   let ringX = -100;
   let ringY = -100;
   let visible = false;
+  let isHover = false;
+  let isDown = false;
+  let lastTarget: EventTarget | null = null;
   let rafId = 0;
 
-  const renderLoop = (): void => {
-    ringX += (targetX - ringX) * 0.22;
-    ringY += (targetY - ringY) * 0.22;
-    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-    if (visible) {
-      rafId = window.requestAnimationFrame(renderLoop);
-    } else {
+  const applyTransforms = (): void => {
+    const dotScale = isDown ? 0.75 : isHover ? 0.75 : 1;
+    const ringScale = isDown ? 0.8 : isHover ? 1.38 : 1;
+    dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scale(${dotScale})`;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) scale(${ringScale})`;
+  };
+
+  const tick = (): void => {
+    const dx = targetX - ringX;
+    const dy = targetY - ringY;
+    if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
+      ringX = targetX;
+      ringY = targetY;
+      applyTransforms();
       rafId = 0;
+      return;
+    }
+    ringX += dx * 0.32;
+    ringY += dy * 0.32;
+    applyTransforms();
+    rafId = window.requestAnimationFrame(tick);
+  };
+
+  const scheduleTick = (): void => {
+    if (!rafId && visible) {
+      rafId = window.requestAnimationFrame(tick);
     }
   };
 
@@ -42,7 +63,6 @@ export function initCustomCursor(): void {
       if (e.pointerType !== "mouse") return;
       targetX = e.clientX;
       targetY = e.clientY;
-      dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
 
       if (!visible) {
         visible = true;
@@ -50,29 +70,49 @@ export function initCustomCursor(): void {
         ringY = targetY;
         dot.classList.add("is-visible");
         ring.classList.add("is-visible");
-        if (!rafId) rafId = window.requestAnimationFrame(renderLoop);
       }
 
-      const target = e.target as Element | null;
-      const hoveringInteractive = Boolean(target?.closest(INTERACTIVE_SELECTOR));
-      ring.classList.toggle("is-hover", hoveringInteractive);
-      dot.classList.toggle("is-hover", hoveringInteractive);
+      if (e.target !== lastTarget) {
+        lastTarget = e.target;
+        const el = e.target as Element | null;
+        const nextHover = Boolean(el?.closest(INTERACTIVE_SELECTOR));
+        if (nextHover !== isHover) {
+          isHover = nextHover;
+          ring.classList.toggle("is-hover", isHover);
+        }
+      }
+
+      applyTransforms();
+      scheduleTick();
     },
     { passive: true },
   );
 
-  window.addEventListener("pointerdown", () => {
-    ring.classList.add("is-down");
-    dot.classList.add("is-down");
-  });
+  window.addEventListener(
+    "pointerdown",
+    () => {
+      isDown = true;
+      applyTransforms();
+    },
+    { passive: true },
+  );
 
-  window.addEventListener("pointerup", () => {
-    ring.classList.remove("is-down");
-    dot.classList.remove("is-down");
-  });
+  window.addEventListener(
+    "pointerup",
+    () => {
+      isDown = false;
+      applyTransforms();
+    },
+    { passive: true },
+  );
 
   document.addEventListener("mouseleave", () => {
     visible = false;
+    lastTarget = null;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
     dot.classList.remove("is-visible");
     ring.classList.remove("is-visible");
   });
