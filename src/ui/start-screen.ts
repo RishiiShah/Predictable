@@ -37,6 +37,8 @@ function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
+let dropdownAbortController: AbortController | null = null;
+
 export function renderStartScreen(
   root: HTMLElement,
   options: StartScreenOptions = {},
@@ -374,6 +376,10 @@ export function renderStartScreen(
       });
     });
 
+    dropdownAbortController?.abort();
+    dropdownAbortController = new AbortController();
+    const { signal } = dropdownAbortController;
+
     document.addEventListener(
       "click",
       (e) => {
@@ -381,7 +387,7 @@ export function renderStartScreen(
           setOpen(false);
         }
       },
-      { passive: true },
+      { passive: true, signal },
     );
 
     dropdown?.addEventListener("keydown", (e) => {
