@@ -76,7 +76,7 @@ export function renderStartScreen(
          <select id="start-difficulty-select" class="difficulty-select">
            ${ALGORITHM_CATALOG.map(
              (a) =>
-               `<option value="${a.id}" ${a.id === selectedAlgo ? "selected" : ""}>${escapeHtml(a.name)} · ${escapeHtml(a.tagline)}</option>`,
+               `<option value="${a.id}" ${a.id === selectedAlgo ? "selected" : ""}>${escapeHtml(a.name)}</option>`,
            ).join("")}
          </select>
        </div>`

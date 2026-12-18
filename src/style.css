@@ -8,8 +8,8 @@
   --paper: #e6e2d8;
   --surface: #eae6dc;
   --surface-alt: #ded9ce;
-  --line: rgba(164, 156, 142, 0.42);
-  --line-strong: rgba(138, 130, 116, 0.55);
+  --line: rgba(27, 30, 40, 0.11);
+  --line-strong: rgba(27, 30, 40, 0.2);
   --cobalt: #2d4ed8;
   --cobalt-dark: #203cb3;
   --cobalt-tint: #dfe5fa;
@@ -18,26 +18,25 @@
   --coral: #be4b39;
   --coral-tint: #f2d9d5;
   --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
-  --neo-shadow-light: rgba(255, 255, 255, 0.85);
-  --neo-shadow-dark: rgba(166, 158, 143, 0.55);
+  --neo-shadow-light: rgba(255, 255, 255, 0.9);
+  --neo-shadow-dark: rgba(27, 30, 40, 0.1);
   --neo-raised:
-    4px 4px 10px var(--neo-shadow-dark),
-    -4px -4px 10px var(--neo-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 10px 24px -6px rgba(27, 30, 40, 0.1),
+    0 2px 6px rgba(27, 30, 40, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --neo-raised-sm:
-    3px 3px 6px var(--neo-shadow-dark),
-    -3px -3px 6px var(--neo-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 3px 8px -2px rgba(27, 30, 40, 0.1),
+    0 1px 2px rgba(27, 30, 40, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --neo-inset:
-    inset 3px 3px 7px rgba(164, 156, 141, 0.55),
-    inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+    inset 0 2px 5px rgba(27, 30, 40, 0.09),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.75);
   --neo-concave:
-    inset 4px 4px 9px rgba(164, 156, 141, 0.48),
-    inset -4px -4px 9px rgba(255, 255, 255, 0.8),
-    1px 1px 0 rgba(255, 255, 255, 0.55);
+    0 6px 16px -4px rgba(27, 30, 40, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
 
   color: var(--ink);
   background: var(--paper);
@@ -277,12 +276,13 @@ select:focus-visible {
 .arcade-hero-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+  gap: 28px;
   align-items: center;
   padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface-alt);
-  box-shadow: var(--neo-concave);
+  background: var(--surface);
+  box-shadow: var(--neo-raised);
 }
 
 .intro-bot-col {
@@ -339,34 +339,39 @@ h1 {
   align-items: center;
   gap: 10px;
   min-height: 52px;
-  padding: 6px 14px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  background: var(--surface-alt);
-  box-shadow: var(--neo-inset);
+  background: var(--surface);
+  box-shadow: var(--neo-raised-sm);
   max-width: 100%;
 }
 
 .difficulty-label {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   flex-shrink: 0;
 }
 
 .difficulty-select {
-  min-height: 38px;
-  padding: 6px 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 36px;
+  padding: 6px 28px 6px 8px;
   border: 0;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--neo-raised-sm);
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23484d5c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
   color: var(--ink);
-  font-size: 0.88rem;
-  font-weight: 650;
-  max-width: 100%;
-  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  min-width: 112px;
   cursor: pointer;
 }
 
@@ -429,19 +434,20 @@ h1 {
   justify-content: center;
   min-height: 46px;
   padding: 10px 20px;
-  border: 0;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--neo-raised-sm);
   color: var(--ink);
   font-weight: 650;
   cursor: pointer;
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition: transform 120ms ease, border-color 120ms ease;
 }
 
 .secondary-action:hover,
 .pill-btn:hover {
   transform: translateY(-1px);
+  border-color: var(--ink);
 }
 
 .secondary-action:active,
@@ -548,19 +554,18 @@ h1 {
   align-items: flex-start;
   gap: 10px;
   padding: 22px 24px;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface-alt);
-  box-shadow: var(--neo-concave);
+  background: var(--surface);
+  box-shadow: var(--neo-raised);
   cursor: pointer;
   text-align: left;
-  transition: transform 120ms ease, background-color 120ms ease;
+  transition: transform 120ms ease, border-color 120ms ease;
 }
 
 .mode-card:hover {
   transform: translateY(-2px);
-  background: var(--surface);
-  box-shadow: var(--neo-raised);
+  border-color: var(--line-strong);
 }
 
 .mode-card:active {
@@ -632,9 +637,10 @@ h1 {
   width: 100%;
   margin-top: 32px;
   padding: 22px 26px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface-alt);
-  box-shadow: var(--neo-concave);
+  background: var(--surface);
+  box-shadow: var(--neo-raised);
 }
 
 .friend-heading {
@@ -668,9 +674,9 @@ h1 {
 .friend-field input {
   min-height: 46px;
   padding: 10px 14px;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--surface-alt);
+  background: var(--paper);
   box-shadow: var(--neo-inset);
   min-width: 0;
   width: 100%;
@@ -1046,6 +1052,7 @@ h1 {
 
 .prompt-card {
   padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--neo-raised);
@@ -1093,17 +1100,18 @@ h1 {
   gap: 12px;
   min-height: 124px;
   padding: 18px 20px;
-  border: 0;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--paper);
   box-shadow: var(--neo-raised-sm);
   cursor: pointer;
   text-align: left;
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 
 .choice-card:hover:not(:disabled) {
   transform: translateY(-2px);
+  border-color: var(--cobalt);
   background: var(--cobalt-tint);
 }
 
@@ -1200,6 +1208,7 @@ h1 {
 .report-hero,
 .report-card {
   padding: 24px 26px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--neo-raised);
