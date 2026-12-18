@@ -71,14 +71,33 @@ export function renderStartScreen(
     ALGORITHM_CATALOG[3]!;
 
   const algoSelectorHtml = options.onSelectAlgorithm
-    ? `<div class="difficulty-select-wrap">
-         <label class="difficulty-label" for="start-difficulty-select">Difficulty</label>
-         <select id="start-difficulty-select" class="difficulty-select">
+    ? `<div class="custom-dropdown">
+         <button
+           type="button"
+           id="start-difficulty-select"
+           class="dropdown-trigger"
+           aria-haspopup="listbox"
+           aria-expanded="false"
+         >
+           <span class="difficulty-label">Difficulty</span>
+           <span class="dropdown-value">${escapeHtml(activeAlgoMeta.name)}</span>
+           <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+         </button>
+         <div class="dropdown-menu" role="listbox" aria-label="Difficulty" hidden>
            ${ALGORITHM_CATALOG.map(
              (a) =>
-               `<option value="${a.id}" ${a.id === selectedAlgo ? "selected" : ""}>${escapeHtml(a.name)}</option>`,
+               `<button
+                  type="button"
+                  class="dropdown-item ${a.id === selectedAlgo ? "is-selected" : ""}"
+                  role="option"
+                  aria-selected="${a.id === selectedAlgo}"
+                  data-algo="${a.id}"
+                >
+                  <span class="dropdown-item-name">${escapeHtml(a.name)}</span>
+                  <span class="dropdown-item-desc">${escapeHtml(a.tagline)}</span>
+                </button>`,
            ).join("")}
-         </select>
+         </div>
        </div>`
     : "";
 
@@ -330,13 +349,47 @@ export function renderStartScreen(
       ?.addEventListener("click", options.onStartDaily);
   }
   if (options.onSelectAlgorithm) {
-    root
-      .querySelector<HTMLSelectElement>("#start-difficulty-select")
-      ?.addEventListener("change", (e) => {
-        const val = (e.currentTarget as HTMLSelectElement)
-          .value as PredictorAlgorithm;
-        options.onSelectAlgorithm?.(val);
+    const dropdown = root.querySelector<HTMLElement>(".custom-dropdown");
+    const trigger = root.querySelector<HTMLButtonElement>("#start-difficulty-select");
+    const menu = root.querySelector<HTMLElement>(".dropdown-menu");
+
+    const setOpen = (open: boolean): void => {
+      if (!menu || !trigger || !dropdown) return;
+      menu.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+      dropdown.classList.toggle("is-open", open);
+    };
+
+    trigger?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const currentlyOpen = trigger.getAttribute("aria-expanded") === "true";
+      setOpen(!currentlyOpen);
+    });
+
+    root.querySelectorAll<HTMLButtonElement>(".dropdown-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        const val = item.dataset.algo as PredictorAlgorithm | undefined;
+        setOpen(false);
+        if (val) options.onSelectAlgorithm?.(val);
       });
+    });
+
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (dropdown && !dropdown.contains(e.target as Node)) {
+          setOpen(false);
+        }
+      },
+      { passive: true },
+    );
+
+    dropdown?.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger?.focus();
+      }
+    });
   }
   if (options.onToggleSound) {
     root

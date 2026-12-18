@@ -26,8 +26,9 @@ test("lets players change the machine style without crowding the start screen", 
 }) => {
   await page.goto("/");
 
-  const select = page.locator("#start-difficulty-select");
-  await expect(select).toBeVisible();
-  await select.selectOption("shannon");
-  await expect(select).toHaveValue("shannon");
+  const trigger = page.locator("#start-difficulty-select");
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  await page.locator('.dropdown-item[data-algo="shannon"]').click();
+  await expect(trigger).toContainText("Medium");
 });
