@@ -13,7 +13,9 @@ export interface StartScreenOptions {
   onStartOddEven?: () => void;
   onStartDaily?: () => void;
   selectedAlgorithm?: PredictorAlgorithm;
+  difficultyOpen?: boolean;
   onSelectAlgorithm?: (algo: PredictorAlgorithm) => void;
+  onToggleDifficulty?: (open: boolean) => void;
   onCreateRoom?: (name: string) => Promise<void>;
   onJoinRoom?: (code: string, name: string) => Promise<void>;
   stats?: LifetimeStats;
@@ -79,7 +81,7 @@ export function renderStartScreen(
      >${escapeHtml(a.name)}</button>`;
 
   const algoSelectorHtml = options.onSelectAlgorithm
-    ? `<details class="difficulty-settings">
+    ? `<details class="difficulty-settings" ${options.difficultyOpen ? "open" : ""}>
          <summary>Difficulty: <strong>${escapeHtml(activeAlgoMeta.name)}</strong></summary>
          <div class="difficulty-box" role="group" aria-label="Difficulty level">
            <div class="difficulty-pills">
@@ -268,8 +270,8 @@ export function renderStartScreen(
 
             <div class="primary-cta-row">
               <button class="play-button" type="button">Play</button>
-              ${algoSelectorHtml}
             </div>
+            ${algoSelectorHtml}
             ${statsHtml}
           </div>
 
@@ -343,6 +345,10 @@ export function renderStartScreen(
       ?.addEventListener("click", options.onStartDaily);
   }
   if (options.onSelectAlgorithm) {
+    const detailsEl = root.querySelector<HTMLDetailsElement>(".difficulty-settings");
+    detailsEl?.addEventListener("toggle", () => {
+      options.onToggleDifficulty?.(detailsEl.open);
+    });
     root.querySelectorAll<HTMLButtonElement>(".difficulty-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         const val = btn.dataset.algo as PredictorAlgorithm | undefined;

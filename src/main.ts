@@ -147,6 +147,7 @@ let rpsState: RpsState | null = null;
 let storyState: StoryState | null = null;
 let oddEvenState: OddEvenState | null = null;
 let selectedAlgorithm: PredictorAlgorithm = state.algorithm ?? "ensemble";
+let difficultyOpen = false;
 
 function getDailySeed(): string {
   const now = new Date();
@@ -566,8 +567,13 @@ function render(): void {
       onStartOddEven: handleStartOddEven,
       onStartDaily: handleStartDaily,
       selectedAlgorithm,
+      difficultyOpen,
+      onToggleDifficulty: (open) => {
+        difficultyOpen = open;
+      },
       onSelectAlgorithm: (algo) => {
         selectedAlgorithm = algo;
+        difficultyOpen = true;
         render();
       },
       stats: loadLifetimeStats(),
