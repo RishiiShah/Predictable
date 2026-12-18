@@ -6,7 +6,13 @@ export type GamePhase = "start" | "warmup" | "faceoff" | "reveal" | "report";
 
 export type MachineReaction = "neutral" | "smug" | "nervous" | "stunned";
 
-export type PredictorAlgorithm = "ensemble" | "shannon" | "psych" | "streak";
+export type ExpertAlgorithm = "ensemble" | "shannon" | "psych" | "streak";
+
+export type PredictorAlgorithm =
+  | ExpertAlgorithm
+  | "frequency"
+  | "drift"
+  | "chain";
 
 export interface AnswerOption {
   id: string;

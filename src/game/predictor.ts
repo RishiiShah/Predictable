@@ -1,8 +1,13 @@
 import { createSeededRng } from "./prng";
+import {
+  isSimpleAlgorithm,
+  simplePrediction,
+} from "./simple-predictors";
 import type {
   Category,
   ChoiceSide,
   DealtQuestion,
+  ExpertAlgorithm,
   FrozenPrediction,
   PredictionDetail,
   PredictorAlgorithm,
@@ -40,12 +45,27 @@ export const ALGORITHM_CATALOG: readonly AlgorithmMeta[] = [
   {
     id: "ensemble",
     name: "Expert",
-    tagline: "Adaptive AI: learns your habits and adapts live",
+    tagline: "Expert mix: six models vote and shift weight as you play",
+  },
+  {
+    id: "frequency",
+    name: "Frequency",
+    tagline: "Counts your Left and Right totals",
+  },
+  {
+    id: "drift",
+    name: "Drift",
+    tagline: "Weighs recent picks more than old ones",
+  },
+  {
+    id: "chain",
+    name: "Chain",
+    tagline: "Matches your last two picks to what came next before",
   },
 ];
 
 // [category, side, markov1-switching, markov2-pattern, outcome-reaction, psych-agency]
-const ALGORITHM_PRIORS: Record<PredictorAlgorithm, readonly number[]> = {
+const ALGORITHM_PRIORS: Record<ExpertAlgorithm, readonly number[]> = {
   ensemble: [0.38, 0.16, 0.12, 0.1, 0.12, 0.12],
   shannon: [0.05, 0.1, 0.35, 0.35, 0.1, 0.05],
   psych: [0.4, 0.05, 0.05, 0.05, 0.25, 0.2],
@@ -109,6 +129,10 @@ export function computePrediction(
   priorScoredRounds: readonly ScoredRound[] = [],
   algorithm: PredictorAlgorithm = "ensemble",
 ): FrozenPrediction {
+  if (isSimpleAlgorithm(algorithm)) {
+    return simplePrediction(algorithm, priorChoices, deckVersion, seed, roundId);
+  }
+
   const weights: number[] = [...ALGORITHM_PRIORS[algorithm]];
   const decay = algorithm === "streak" ? 0.72 : RECENCY_DECAY;
 

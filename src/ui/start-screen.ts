@@ -69,28 +69,31 @@ export function renderStartScreen(
     ALGORITHM_CATALOG[3]!;
 
   const algoSelectorHtml = options.onSelectAlgorithm
-    ? `<div class="difficulty-box" role="group" aria-label="Difficulty level">
-         <div class="difficulty-pills">
-           ${ALGORITHM_CATALOG.map(
-             (a) =>
-               `<button
-                  type="button"
-                  class="difficulty-pill ${a.id === selectedAlgo ? "is-active" : ""}"
-                  data-algo="${a.id}"
-                  aria-pressed="${a.id === selectedAlgo}"
-                >${escapeHtml(a.name)}</button>`,
-           ).join("")}
+    ? `<details class="difficulty-settings">
+         <summary>Difficulty: <strong>${escapeHtml(activeAlgoMeta.name)}</strong></summary>
+         <div class="difficulty-box" role="group" aria-label="Difficulty level">
+           <div class="difficulty-pills">
+             ${ALGORITHM_CATALOG.map(
+               (a) =>
+                 `<button
+                    type="button"
+                    class="difficulty-pill ${a.id === selectedAlgo ? "is-active" : ""}"
+                    data-algo="${a.id}"
+                    aria-pressed="${a.id === selectedAlgo}"
+                  >${escapeHtml(a.name)}</button>`,
+             ).join("")}
+           </div>
+           <p class="difficulty-caption">${escapeHtml(activeAlgoMeta.tagline)}</p>
          </div>
-         <p class="difficulty-caption">${escapeHtml(activeAlgoMeta.tagline)}</p>
-       </div>`
+       </details>`
     : "";
 
   const statsHtml =
     options.stats && options.stats.gamesPlayed > 0
       ? `<div class="stats-strip" aria-label="Your local stats">
-           <span>Played: <strong>${options.stats.gamesPlayed}</strong></span>
-           <span>Your wins: <strong>${options.stats.playerWins}</strong></span>
-           <span>Avg predictability: <strong>${
+           <span>Played <strong>${options.stats.gamesPlayed}</strong></span>
+           <span>Wins <strong>${options.stats.playerWins}</strong></span>
+           <span>Avg predictability <strong>${
              options.stats.totalScoredRounds > 0
                ? Math.round(
                    (options.stats.totalMachineHits /
@@ -107,83 +110,84 @@ export function renderStartScreen(
     ? `<button type="button" class="sound-toggle" data-action="toggle-sound" aria-pressed="${Boolean(options.soundEnabled)}">${options.soundEnabled ? "Sound: On" : "Sound: Off"}</button>`
     : "";
 
-  const storySectionHtml = options.onStartStory
-    ? `<section class="arcade-section" aria-label="Story campaigns">
+  const unifiedCatalogHtml = hasEnhancedModes
+    ? `<section class="arcade-section" aria-label="More ways to play">
          <div class="section-header-row">
-           <p class="section-kicker">Interactive Story Campaigns</p>
-           <span class="section-tag">AI predicts every chapter</span>
+           <p class="section-kicker">More Ways to Play</p>
+           <span class="section-tag">Stories, blitz &amp; daily</span>
          </div>
-         <div class="story-grid">
-           <button class="story-card story-card--heist" type="button" data-story="heist">
-             <span class="story-card-head">
-               <span class="mode-icon">${ICONS.orbit}</span>
-               <span class="story-badge">Sci-Fi · 10 Chapters</span>
-             </span>
-             <span class="story-card-title">Space Heist: Station Nine</span>
-             <span class="story-card-sub">Crack an orbital vault while the AI predicts your crew calls.</span>
-           </button>
-           <button class="story-card story-card--manor" type="button" data-story="manor">
-             <span class="story-card-head">
-               <span class="mode-icon">${ICONS.keyhole}</span>
-               <span class="story-badge">Mystery · 10 Chapters</span>
-             </span>
-             <span class="story-card-title">Midnight at Blackwood Manor</span>
-             <span class="story-card-sub">Solve a stormy locked-room mystery while the AI reads your instincts.</span>
-           </button>
+         <div class="catalog-grid">
+           ${
+             options.onStartStory
+               ? `<button class="mode-card story-card" type="button" data-story="heist">
+                    <span class="story-card-head">
+                      <span class="mode-icon">${ICONS.orbit}</span>
+                      <span class="story-badge">Story · 10 ch</span>
+                    </span>
+                    <span class="mode-card-title">Space Heist</span>
+                    <span class="mode-card-sub">Crack an orbital vault while the AI reads your calls.</span>
+                  </button>
+                  <button class="mode-card story-card" type="button" data-story="manor">
+                    <span class="story-card-head">
+                      <span class="mode-icon">${ICONS.keyhole}</span>
+                      <span class="story-badge">Story · 10 ch</span>
+                    </span>
+                    <span class="mode-card-title">Blackwood Manor</span>
+                    <span class="mode-card-sub">Solve a stormy mystery while the AI predicts your instincts.</span>
+                  </button>`
+               : ""
+           }
+           ${
+             options.onStartBlitz
+               ? `<button class="mode-card" type="button" data-mode="blitz">
+                    <span class="story-card-head">
+                      <span class="mode-icon">${ICONS.bolt}</span>
+                      <span class="story-badge">20 taps</span>
+                    </span>
+                    <span class="mode-card-title">Mind-Read Blitz</span>
+                    <span class="mode-card-sub">Pure rapid Left vs Right pattern duel.</span>
+                  </button>`
+               : ""
+           }
+           ${
+             options.onStartRps
+               ? `<button class="mode-card" type="button" data-mode="rps">
+                    <span class="story-card-head">
+                      <span class="mode-icon">${ICONS.scissors}</span>
+                      <span class="story-badge">15 rounds</span>
+                    </span>
+                    <span class="mode-card-title">Rock · Paper · Scissors</span>
+                    <span class="mode-card-sub">3-move Markov predictor counters your throws.</span>
+                  </button>`
+               : ""
+           }
+           ${
+             options.onStartOddEven
+               ? `<button class="mode-card" type="button" data-mode="oddeven">
+                    <span class="story-card-head">
+                      <span class="mode-icon">${ICONS.twoPips}</span>
+                      <span class="story-badge">15 rounds</span>
+                    </span>
+                    <span class="mode-card-title">1 or 2 Bluff</span>
+                    <span class="mode-card-sub">Number-matching bluff duel against the AI.</span>
+                  </button>`
+               : ""
+           }
+           ${
+             options.onStartDaily
+               ? `<button class="mode-card" type="button" data-mode="daily">
+                    <span class="story-card-head">
+                      <span class="mode-icon">${ICONS.calendar}</span>
+                      <span class="story-badge">18 rounds</span>
+                    </span>
+                    <span class="mode-card-title">Today's Daily Deck</span>
+                    <span class="mode-card-sub">Same shared prompts for everyone today.</span>
+                  </button>`
+               : ""
+           }
          </div>
        </section>`
     : "";
-
-  const quickGamesHtml =
-    options.onStartBlitz ||
-    options.onStartRps ||
-    options.onStartOddEven ||
-    options.onStartDaily
-      ? `<section class="arcade-section" aria-label="Quick prediction games">
-           <div class="section-header-row">
-             <p class="section-kicker">Quick Prediction Arcade</p>
-             <span class="section-tag">Instant rounds</span>
-           </div>
-           <div class="mode-grid" role="group" aria-label="Quick prediction games">
-             ${
-               options.onStartBlitz
-                 ? `<button class="mode-card" type="button" data-mode="blitz">
-                      <span class="mode-icon">${ICONS.bolt}</span>
-                      <span class="mode-card-title">Mind-Read Blitz</span>
-                      <span class="mode-card-sub">20 rapid Left/Right taps</span>
-                    </button>`
-                 : ""
-             }
-             ${
-               options.onStartRps
-                 ? `<button class="mode-card" type="button" data-mode="rps">
-                      <span class="mode-icon">${ICONS.scissors}</span>
-                      <span class="mode-card-title">Rock · Paper · Scissors</span>
-                      <span class="mode-card-sub">15-round throw predictor</span>
-                    </button>`
-                 : ""
-             }
-             ${
-               options.onStartOddEven
-                 ? `<button class="mode-card" type="button" data-mode="oddeven">
-                      <span class="mode-icon">${ICONS.twoPips}</span>
-                      <span class="mode-card-title">1 or 2 Bluff</span>
-                      <span class="mode-card-sub">15-round number bluff duel</span>
-                    </button>`
-                 : ""
-             }
-             ${
-               options.onStartDaily
-                 ? `<button class="mode-card" type="button" data-mode="daily">
-                      <span class="mode-icon">${ICONS.calendar}</span>
-                      <span class="mode-card-title">Today's Daily Deck</span>
-                      <span class="mode-card-sub">Same 18 prompts for all</span>
-                    </button>`
-                 : ""
-             }
-           </div>
-         </section>`
-      : "";
 
   const friendSection =
     options.onCreateRoom || options.onJoinRoom
@@ -233,7 +237,7 @@ export function renderStartScreen(
   root.innerHTML = `
     <main class="start-screen ${hasEnhancedModes ? "start-screen--full" : ""}">
       <header class="masthead">
-        <p class="wordmark">Prediction Arcade</p>
+        <p class="wordmark">How Predictable Are You?</p>
         <div class="masthead-right">
           ${soundBtnHtml}
           <p class="game-length">3–5 minutes</p>
@@ -246,16 +250,27 @@ export function renderStartScreen(
 
         <div class="${hasEnhancedModes ? "arcade-hero-panel" : "intro-hero-grid"}">
           <div class="intro-bot-col">
-            <div class="${hasEnhancedModes ? "bot-monitor" : ""}">
-              ${hasEnhancedModes ? `<span class="monitor-status">READY TO PLAY</span>` : ""}
+            <div class="opponent" aria-hidden="true">
+              <svg viewBox="0 0 176 142" role="presentation">
+                <path d="M88 4v16" class="antenna" />
+                <circle cx="88" cy="8" r="5" class="antenna-light" />
+                <rect x="14" y="18" width="148" height="112" rx="38" class="robot-head" />
+                <rect x="2" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
+                <rect x="161" y="54" width="13" height="42" rx="6.5" class="robot-ear" />
+                <ellipse cx="60" cy="69" rx="10" ry="13" class="robot-eye" />
+                <ellipse cx="116" cy="69" rx="10" ry="13" class="robot-eye" />
+                <path d="M68 101q20 16 40 0" class="robot-mouth" />
+                <circle cx="31" cy="94" r="4" class="robot-bolt" />
+                <circle cx="145" cy="94" r="4" class="robot-bolt" />
+              </svg>
             </div>
           </div>
 
           <div class="intro-copy-col">
-            <p class="eyebrow">Six choices. Twelve face-offs.</p>
+            <p class="eyebrow">6 warm-up picks · 12 face-offs</p>
             <h1 id="page-title">How predictable are you?</h1>
             <p class="description">
-              Make a few quick calls, then see if a tiny machine can get inside your head
+              Make a few quick calls. See if a tiny machine can get inside your head,
               or if you can outsmart it.
             </p>
 
@@ -263,16 +278,19 @@ export function renderStartScreen(
 
             <div class="primary-cta-row">
               <button class="play-button" type="button">Play</button>
+              ${statsHtml}
             </div>
-            ${statsHtml}
           </div>
         </div>
 
-        ${storySectionHtml}
-        ${quickGamesHtml}
+        ${unifiedCatalogHtml}
         ${friendSection}
 
         <p class="privacy-note">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <rect x="4" y="8" width="12" height="9" rx="2" />
+            <path d="M7 8V5a3 3 0 0 1 6 0v3" />
+          </svg>
           Answers stay on this device
         </p>
         ${storageBanner}
