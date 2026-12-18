@@ -1637,54 +1637,25 @@ h1 {
   }
 }
 
-/* ---------- Custom Cursor (Fine Pointer Desktop) ---------- */
+/* ---------- Hardware SVG Custom Cursor (Zero JS Lag) ---------- */
 @media (hover: hover) and (pointer: fine) {
-  .has-custom-cursor,
-  .has-custom-cursor * {
-    cursor: none !important;
+  body {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l7.2 17.5 2.4-6.4 6.4-2.4L4 3z' fill='%231b1e28' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")
+        4 3,
+      auto;
   }
-}
 
-.custom-cursor-dot,
-.custom-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0;
-  will-change: transform;
-  transition: opacity 120ms ease;
-}
-
-.custom-cursor-dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 999px;
-  background: var(--cobalt);
-}
-
-.custom-cursor-ring {
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(45, 78, 216, 0.55);
-  transition:
-    opacity 120ms ease,
-    border-color 120ms ease,
-    background-color 120ms ease;
-}
-
-.custom-cursor-dot.is-visible,
-.custom-cursor-ring.is-visible {
-  opacity: 1;
-}
-
-.custom-cursor-ring.is-hover {
-  border-color: var(--cobalt);
-  background: rgba(45, 78, 216, 0.08);
+  button,
+  a,
+  summary,
+  select,
+  [role="button"] {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l7.2 17.5 2.4-6.4 6.4-2.4L4 3z' fill='%232d4ed8' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")
+        4 3,
+      pointer;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
