@@ -2,38 +2,42 @@
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --ink: #171921;
-  --ink-soft: #434754;
-  --muted: #696c77;
-  --paper: #ece7dd;
-  --surface: #f1ede4;
-  --surface-alt: #e4ded2;
-  --line: rgba(176, 168, 153, 0.45);
-  --line-strong: rgba(145, 137, 123, 0.55);
-  --cobalt: #2f54eb;
-  --cobalt-dark: #2140c2;
-  --cobalt-tint: #e4eafe;
-  --amber: #eab308;
-  --amber-tint: #f8eed0;
-  --coral: #c94a38;
-  --coral-tint: #f7dfdb;
+  --ink: #1b1e28;
+  --ink-soft: #484d5c;
+  --muted: #6c707d;
+  --paper: #e6e2d8;
+  --surface: #eae6dc;
+  --surface-alt: #ded9ce;
+  --line: rgba(164, 156, 142, 0.42);
+  --line-strong: rgba(138, 130, 116, 0.55);
+  --cobalt: #2d4ed8;
+  --cobalt-dark: #203cb3;
+  --cobalt-tint: #dfe5fa;
+  --amber: #d99b1e;
+  --amber-tint: #f3e7c5;
+  --coral: #be4b39;
+  --coral-tint: #f2d9d5;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
 
-  --neo-shadow-light: rgba(255, 255, 255, 0.88);
-  --neo-shadow-dark: rgba(172, 164, 149, 0.55);
+  --neo-shadow-light: rgba(255, 255, 255, 0.85);
+  --neo-shadow-dark: rgba(166, 158, 143, 0.6);
   --neo-raised:
-    8px 8px 18px var(--neo-shadow-dark),
-    -8px -8px 18px var(--neo-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    7px 7px 16px var(--neo-shadow-dark),
+    -7px -7px 16px var(--neo-shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --neo-raised-sm:
-    4px 4px 10px var(--neo-shadow-dark),
-    -4px -4px 10px var(--neo-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    4px 4px 9px var(--neo-shadow-dark),
+    -4px -4px 9px var(--neo-shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --neo-inset:
-    inset 4px 4px 9px rgba(170, 162, 147, 0.5),
-    inset -4px -4px 9px rgba(255, 255, 255, 0.85);
+    inset 5px 5px 12px rgba(164, 156, 141, 0.58),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.88);
+  --neo-concave:
+    inset 6px 6px 14px rgba(164, 156, 141, 0.5),
+    inset -6px -6px 14px rgba(255, 255, 255, 0.82),
+    1px 1px 0 rgba(255, 255, 255, 0.55);
 
   color: var(--ink);
   background: var(--paper);
@@ -268,8 +272,8 @@ select:focus-visible {
   align-items: center;
   padding: clamp(24px, 4vw, 44px);
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--neo-raised);
+  background: var(--surface-alt);
+  box-shadow: var(--neo-concave);
 }
 
 .intro-bot-col {
@@ -277,49 +281,15 @@ select:focus-visible {
   justify-content: center;
 }
 
-.hero-bot-stage {
+.hero-bot-well {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
   width: 100%;
   padding: 36px 28px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, #355cf5 0%, #2444c8 100%);
-  box-shadow:
-    10px 10px 24px rgba(36, 68, 200, 0.32),
-    -6px -6px 18px rgba(255, 255, 255, 0.75),
-    inset 0 2px 1px rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-}
-
-.hero-bot-stage .robot-head,
-.hero-bot-stage .robot-ear {
-  fill: #ffffff;
-}
-
-.hero-bot-stage .antenna {
-  stroke: #ffffff;
-}
-
-.hero-bot-stage .robot-eye {
-  fill: var(--cobalt);
-}
-
-.hero-bot-stage .robot-mouth {
-  stroke: var(--cobalt);
-}
-
-.hero-bot-stage .robot-bolt {
-  fill: #c7d4ff;
-}
-
-.hero-bot-quote {
-  margin: 0;
-  font-size: 0.94rem;
-  font-weight: 650;
-  color: #e4ebff;
+  background: var(--surface);
+  box-shadow: var(--neo-raised);
 }
 
 .intro-copy-col {
@@ -614,23 +584,22 @@ h1 {
   padding: 22px 24px;
   border: 0;
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--neo-raised);
+  background: var(--surface-alt);
+  box-shadow: var(--neo-concave);
   cursor: pointer;
   text-align: left;
-  transition: transform 140ms ease, box-shadow 140ms ease;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
 .mode-card:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    11px 11px 22px var(--neo-shadow-dark),
-    -9px -9px 20px var(--neo-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transform: translateY(-2px);
+  background: var(--surface);
+  box-shadow: var(--neo-raised);
 }
 
 .mode-card:active {
   transform: translateY(1px);
+  box-shadow: var(--neo-inset);
 }
 
 .story-card-head {
@@ -645,12 +614,28 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  background: var(--surface);
+  box-shadow: var(--neo-raised-sm);
   color: var(--ink);
+}
+
+.mode-icon--cobalt {
+  color: var(--cobalt);
+}
+
+.mode-icon--clay {
+  color: #b5543e;
+}
+
+.mode-icon--sage {
+  color: #36734e;
+}
+
+.mode-icon--slate {
+  color: #464e66;
 }
 
 .story-badge {
@@ -676,88 +661,14 @@ h1 {
   line-height: 1.45;
 }
 
-/* Polished Color-Blocked Jewel/Matte Tiles with Depth */
-.tile--ink {
-  background: linear-gradient(145deg, #232734 0%, #151821 100%);
-  color: #ffffff;
-  box-shadow:
-    8px 8px 20px rgba(21, 24, 33, 0.35),
-    -6px -6px 16px var(--neo-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-.tile--ink .mode-icon {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-}
-
-.tile--ink .mode-card-title {
-  color: #ffffff;
-}
-
-.tile--ink .story-badge,
-.tile--ink .mode-card-sub {
-  color: #b7becd;
-}
-
-.tile--cobalt {
-  background: linear-gradient(145deg, #365df7 0%, #2444c8 100%);
-  color: #ffffff;
-  box-shadow:
-    8px 8px 20px rgba(36, 68, 200, 0.32),
-    -6px -6px 16px var(--neo-shadow-light),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-
-.tile--cobalt .mode-icon {
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-}
-
-.tile--cobalt .mode-card-title {
-  color: #ffffff;
-}
-
-.tile--cobalt .story-badge,
-.tile--cobalt .mode-card-sub {
-  color: #dce4ff;
-}
-
-.tile--ochre {
-  background: linear-gradient(145deg, #f7df86 0%, #e7c454 100%);
-}
-
-.tile--coral {
-  background: linear-gradient(145deg, #f3b5aa 0%, #e39284 100%);
-}
-
-.tile--sage {
-  background: linear-gradient(145deg, #cde8d4 0%, #add4b8 100%);
-}
-
-.tile--lavender {
-  background: linear-gradient(145deg, #dfd9f7 0%, #c6bce8 100%);
-}
-
-.tile--ochre .story-badge,
-.tile--coral .story-badge,
-.tile--sage .story-badge,
-.tile--lavender .story-badge,
-.tile--ochre .mode-card-sub,
-.tile--coral .mode-card-sub,
-.tile--sage .mode-card-sub,
-.tile--lavender .mode-card-sub {
-  color: #2c303a;
-}
-
-/* ---------- Live 1v1 Card (Neomorphic) ---------- */
+/* ---------- Live 1v1 Card (Reverse Neomorphic Well) ---------- */
 .friend-play {
   width: 100%;
   margin-top: 32px;
   padding: 22px 26px;
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--neo-raised);
+  background: var(--surface-alt);
+  box-shadow: var(--neo-concave);
 }
 
 .friend-heading {
