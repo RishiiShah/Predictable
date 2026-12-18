@@ -375,6 +375,10 @@ h1 {
   box-shadow: var(--neo-inset);
 }
 
+.difficulty-pills--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .difficulty-pill {
   min-height: 38px;
   padding: 6px 8px;
@@ -408,7 +412,7 @@ h1 {
 .primary-cta-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   width: 100%;
   justify-content: center;
@@ -1632,6 +1636,80 @@ h1 {
     min-width: 56px;
     padding: 6px;
   }
+}
+
+/* ---------- Custom Cursor (Fine Pointer Desktop) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 150ms ease;
+}
+
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 999px;
+  background: var(--cobalt);
+  transition:
+    opacity 150ms ease,
+    width 140ms ease,
+    height 140ms ease,
+    margin 140ms ease,
+    background-color 140ms ease;
+}
+
+.custom-cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(45, 78, 216, 0.55);
+  transition:
+    opacity 150ms ease,
+    width 160ms ease,
+    height 160ms ease,
+    margin 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.custom-cursor-dot.is-visible,
+.custom-cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor-ring.is-hover {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border-color: var(--cobalt);
+  background: rgba(45, 78, 216, 0.08);
+}
+
+.custom-cursor-dot.is-hover {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+}
+
+.custom-cursor-ring.is-down {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

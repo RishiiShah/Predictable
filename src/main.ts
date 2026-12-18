@@ -58,6 +58,7 @@ import {
   type RoomConnection,
   type RoomConnectionStatus,
 } from "./net/room-client";
+import { initCustomCursor } from "./ui/cursor";
 import { renderBlitzScreen } from "./ui/screens/blitz-screen";
 import { renderOddEvenScreen } from "./ui/screens/oddeven-screen";
 import { renderPlayScreen } from "./ui/screens/play-screen";
@@ -803,4 +804,5 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
+initCustomCursor();
 render();

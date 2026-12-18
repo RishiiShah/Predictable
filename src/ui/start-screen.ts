@@ -68,21 +68,30 @@ export function renderStartScreen(
     ALGORITHM_CATALOG.find((a) => a.id === selectedAlgo) ??
     ALGORITHM_CATALOG[3]!;
 
+  const primaryAlgos = ALGORITHM_CATALOG.slice(0, 4);
+  const classicAlgos = ALGORITHM_CATALOG.slice(4);
+  const renderAlgoPill = (a: (typeof ALGORITHM_CATALOG)[number]) =>
+    `<button
+       type="button"
+       class="difficulty-pill ${a.id === selectedAlgo ? "is-active" : ""}"
+       data-algo="${a.id}"
+       aria-pressed="${a.id === selectedAlgo}"
+     >${escapeHtml(a.name)}</button>`;
+
   const algoSelectorHtml = options.onSelectAlgorithm
     ? `<details class="difficulty-settings">
          <summary>Difficulty: <strong>${escapeHtml(activeAlgoMeta.name)}</strong></summary>
          <div class="difficulty-box" role="group" aria-label="Difficulty level">
            <div class="difficulty-pills">
-             ${ALGORITHM_CATALOG.map(
-               (a) =>
-                 `<button
-                    type="button"
-                    class="difficulty-pill ${a.id === selectedAlgo ? "is-active" : ""}"
-                    data-algo="${a.id}"
-                    aria-pressed="${a.id === selectedAlgo}"
-                  >${escapeHtml(a.name)}</button>`,
-             ).join("")}
+             ${primaryAlgos.map(renderAlgoPill).join("")}
            </div>
+           ${
+             classicAlgos.length > 0
+               ? `<div class="difficulty-pills difficulty-pills--three">
+                    ${classicAlgos.map(renderAlgoPill).join("")}
+                  </div>`
+               : ""
+           }
            <p class="difficulty-caption">${escapeHtml(activeAlgoMeta.tagline)}</p>
          </div>
        </details>`
